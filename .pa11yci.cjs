@@ -20,7 +20,7 @@ module.exports = {
     },
   },
   urls: [
-    ...['index', 'search', 'product-page', 'cart'].map(page => `${base}/${page}.html`),
+    ...['index', 'search', 'product-page', 'cart'].map((page) => `${base}/${page}.html`),
     {
       url: `${base}/search.html?sport=Tenis`,
       actions: [

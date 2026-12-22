@@ -1,0 +1,23 @@
+{
+  "name": "easyrent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static pages of a sports equipment rental demo. The packages are development tools only.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:css": "scripts/build-css.sh",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
+  }
+}

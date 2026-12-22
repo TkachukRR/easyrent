@@ -52,7 +52,9 @@ The markup was written in 2024. In December 2026 it was audited with Lighthouse 
 
 ## Getting started
 
-No build tooling or package.json. Serve the folder with any static server, for example `npx serve .` or `python3 -m http.server 8080` (asset paths start with `/`, so opening `index.html` directly from disk loads no styles). To change the styles, edit `sass/` and run `scripts/build-css.sh` (needs Node.js; it runs a pinned Sass through `npx`).
+The pages need no build. Serve the folder with any static server, for example `npx serve .` or `python3 -m http.server 8080` (asset paths start with `/`, so opening `index.html` directly from disk loads no styles). To change the styles, edit `sass/` and run `scripts/build-css.sh` (needs Node.js; it runs a pinned Sass through `npx`).
+
+`npm ci` installs the development tools, ESLint and Prettier: `npm run lint`, `npm run format`.
 
 ## Deployment
 
@@ -63,6 +65,7 @@ Netlify publishes the repository root (`netlify.toml`) after every push to `main
 `.github/workflows/quality.yml` runs on every pull request and push to `main`:
 
 - gitleaks secret scan;
+- ESLint and Prettier;
 - the compiled `css/` matches `sass/`;
 - Lighthouse CI, 3 runs per page (`.lighthouserc.json`): accessibility at least 0.95, best practices and SEO at least 0.9;
 - pa11y-ci, WCAG 2.2 AA with axe and HTML_CodeSniffer (`.pa11yci.cjs`).

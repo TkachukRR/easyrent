@@ -55,7 +55,8 @@ export const products = [
     sizes: heights,
     title: 'Wygodny i praktyczny',
     text: 'Idealny wybór dla tych, którzy chcą cieszyć się wygodną i stylową jazdą po mieście. Sprawdzi się w codziennej drodze do pracy i na spacerowej przejażdżce po parku.',
-    accent: 'Wygodne siodło, wyprostowana pozycja i kosz na zakupy ułatwiają jazdę w gęstym ruchu ulicznym.',
+    accent:
+      'Wygodne siodło, wyprostowana pozycja i kosz na zakupy ułatwiają jazdę w gęstym ruchu ulicznym.',
   },
   {
     id: 'rower-szosowy',

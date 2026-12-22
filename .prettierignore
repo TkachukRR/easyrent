@@ -1,0 +1,9 @@
+# Compiled from sass/
+css/
+# Text is wrapped by hand
+*.md
+.local/
+.lighthouseci/
+
+# Written by the gitleaks step in CI
+results.sarif
