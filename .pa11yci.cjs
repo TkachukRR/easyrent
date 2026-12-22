@@ -14,7 +14,9 @@ module.exports = {
     levelCapWhenNeedsReview: 'warning',
     chromeLaunchConfig: {
       ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
-      args: ['--no-sandbox'],
+      // Less motion: otherwise the colours are measured while the pop-up is still
+      // fading in, and the result depends on the speed of the machine.
+      args: ['--no-sandbox', '--force-prefers-reduced-motion'],
     },
   },
   urls: [
