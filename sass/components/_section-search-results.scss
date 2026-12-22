@@ -31,7 +31,7 @@
     letter-spacing: $letter-spacing-m;
 
     &__quantity {
-      @media screen and (max-width: $tablet) {
+      @media screen and (max-width: $tablet - 1px) {
         display: none;
       }
 
@@ -46,12 +46,12 @@
   }
   .product {
     display: flex;
-    @media screen and (max-width: $tablet) {
+    @media screen and (max-width: $tablet - 1px) {
       flex-direction: column;
     }
 
     &__name {
-      @media screen and (max-width: $tablet) {
+      @media screen and (max-width: $tablet - 1px) {
         color: $bg-color-secondary;
         font-size: $font-size-l;
         font-weight: $font-weight-semi;
@@ -66,7 +66,7 @@
     }
 
     &__location {
-      @media screen and (max-width: $tablet) {
+      @media screen and (max-width: $tablet - 1px) {
         color: $text-color-blue-gray-500;
         font-size: $font-size-s;
         font-weight: $font-weight-regular;

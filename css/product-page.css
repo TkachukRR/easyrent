@@ -768,7 +768,7 @@ svg {
   display: flex;
   gap: 16px;
 }
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 479px) {
   .order .product-shop__links {
     justify-content: space-between;
   }
@@ -1052,7 +1052,7 @@ svg {
   display: flex;
   gap: 10px;
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   .more-products__list,
   .other-products__list {
     overflow-x: auto;
@@ -1086,7 +1086,7 @@ svg {
     padding: 8px;
   }
 }
-@media screen and (max-width: 1024px) {
+@media screen and (max-width: 1023px) {
   .product-card__main {
     display: flex;
     gap: 16px;

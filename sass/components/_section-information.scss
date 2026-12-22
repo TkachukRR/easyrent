@@ -28,7 +28,7 @@
     }
 
     .img {
-      @media screen and (max-width: $tablet) {
+      @media screen and (max-width: $tablet - 1px) {
         height: 240px;
       }
 

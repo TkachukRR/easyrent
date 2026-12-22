@@ -96,7 +96,7 @@ export const products = [
     sport: 'Sporty zimowe',
     shop: 'szlak',
     price: 90,
-    recommendations: 74,
+    recommendations: 76,
     availableIn: 1,
     images: ['img-3.webp', 'skiing.webp'],
     sizes: [
@@ -145,7 +145,7 @@ export const products = [
     sport: 'Siłownia',
     shop: 'caspi',
     price: 30,
-    recommendations: 63,
+    recommendations: 65,
     availableIn: 4,
     images: ['img-4.webp'],
     sizes: [
