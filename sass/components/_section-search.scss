@@ -15,6 +15,10 @@
     flex-grow: 1;
     display: flex;
     gap: 24px;
+
+    @media screen and (max-width: $mobile) {
+      gap: 8px;
+    }
   }
 
   .input {
@@ -49,6 +53,7 @@
   .select {
     appearance: none;
     flex: 1;
+    min-width: 0;
     padding: 16px;
 
     border-radius: 8px;
@@ -70,52 +75,4 @@
     background: $bg-color-accent-dark;
     box-shadow: 0px 4px 16px 0px rgba(36, 36, 44, 0.2);
   }
-}
-
-#searchingPanelOpen,
-#searchingPanelClose {
-  display: none;
-}
-
-.searching-btn--open {
-  display: none;
-
-  @media screen and (max-width: $tablet) {
-    float: right;
-    margin-top: 16px;
-    margin-right: 32px;
-
-    border-radius: 48px;
-    background: #24242c;
-    padding: 12px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    fill: #ffffff;
-    box-shadow: 0px 5px 18px 0px rgba(36, 36, 44, 0.24);
-  }
-
-  .icon {
-    fill: inherit;
-  }
-}
-
-.searching-btn--close {
-  display: none;
-  @media screen and (max-width: $tablet) {
-    align-items: center;
-    margin-right: 24px;
-  }
-}
-
-#searchingPanelOpen:checked ~ * .searching-btn--close {
-  display: inline-flex;
-
-  @media screen and (min-width: $tablet) {
-    display: none;
-  }
-}
-
-#searchingPanelOpen:checked ~ * .search .container {
-  display: flex;
 }

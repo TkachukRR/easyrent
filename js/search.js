@@ -116,6 +116,35 @@ readAddress();
 render();
 delete document.querySelector('main').dataset.loading;
 
+// ----- Panels on phones: filters and the search form
+
+const panelButtons = document.querySelectorAll('.panel-btn');
+
+function togglePanel(button, open) {
+  const panel = document.getElementById(button.getAttribute('aria-controls'));
+  panel.classList.toggle('is-open', open);
+  button.setAttribute('aria-expanded', open);
+  if (open) panel.querySelector('button, input')?.focus();
+}
+
+function closePanels() {
+  const opened = document.querySelector('.panel-btn[aria-expanded="true"]');
+  if (!opened) return;
+  togglePanel(opened, false);
+  opened.focus();
+}
+
+panelButtons.forEach((button) =>
+  button.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') === 'false';
+    panelButtons.forEach((other) => togglePanel(other, other === button && open));
+  }),
+);
+$('.panel-close').addEventListener('click', closePanels);
+filters.addEventListener('submit', closePanels);
+searchForm.addEventListener('submit', closePanels);
+document.addEventListener('keydown', (event) => event.key === 'Escape' && closePanels());
+
 // ----- Reservation pop-up
 
 const popup = $('.popup');

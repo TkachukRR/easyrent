@@ -358,7 +358,7 @@ svg {
   gap: 8px;
   align-items: center;
 }
-@media screen and (min-width: 1439px) {
+@media screen and (min-width: 1200px) {
   .main .container {
     flex-direction: row;
     gap: 24px;
@@ -366,16 +366,24 @@ svg {
   }
 }
 .main .container .content {
+  min-width: 0;
   max-width: 780px;
   width: 100%;
 }
-@media screen and (min-width: 1439px) {
+@media screen and (min-width: 1200px) {
   .main .container .content {
     margin-bottom: 24px;
   }
 }
 .main .container .side {
   max-width: 545px;
+}
+@media screen and (min-width: 1200px) {
+  .main .container .side {
+    flex: 0 0 420px;
+  }
+}
+.main .container .side {
   width: 100%;
   padding: 16px 24px;
   border: 1px solid #98a7dd;

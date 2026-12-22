@@ -21,29 +21,28 @@
 
   .content {
     flex: 1;
+    min-width: 0;
 
     .search {
       padding: 0;
       max-width: 923px;
 
-      @media screen and (max-width: $tablet) {
-        position: absolute;
-
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-      }
-
-      gap: 8px;
-
       background-color: $bg-color-tertiary;
 
       .container {
-        @media screen and (max-width: $tablet) {
-          display: none;
-          padding: 4px 24px;
-        }
         padding: 32px 16px 0;
+      }
+
+      @media screen and (max-width: $tablet) {
+        display: none;
+
+        &.is-open {
+          display: block;
+        }
+
+        .container {
+          padding: 12px 16px;
+        }
       }
     }
 
