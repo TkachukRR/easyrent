@@ -342,31 +342,26 @@ svg {
 }
 .main .content {
   flex: 1;
+  min-width: 0;
 }
 .main .content .search {
   padding: 0;
   max-width: 923px;
-}
-@media screen and (max-width: 768px) {
-  .main .content .search {
-    position: absolute;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-  }
-}
-.main .content .search {
-  gap: 8px;
   background-color: #ffffff;
-}
-@media screen and (max-width: 768px) {
-  .main .content .search .container {
-    display: none;
-    padding: 4px 24px;
-  }
 }
 .main .content .search .container {
   padding: 32px 16px 0;
+}
+@media screen and (max-width: 768px) {
+  .main .content .search {
+    display: none;
+  }
+  .main .content .search.is-open {
+    display: block;
+  }
+  .main .content .search .container {
+    padding: 12px 16px;
+  }
 }
 .main .content .container {
   padding: 0;
@@ -380,18 +375,30 @@ svg {
 }
 @media screen and (max-width: 768px) {
   .filter-params {
-    position: absolute;
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 5;
+    width: min(352px, 88%);
+    padding: 24px;
+    overflow-y: auto;
+    visibility: hidden;
     transform: translateX(-100%);
-    transition: transform 0.3s ease;
+    transition: transform 0.3s ease, visibility 0.3s;
   }
-}
-.filter-params {
-  top: 0;
-  left: 0;
+  .filter-params.is-open {
+    visibility: visible;
+    transform: none;
+  }
 }
 .filter-params__header {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+}
+@media screen and (max-width: 768px) {
+  .filter-params__header {
+    margin-bottom: 16px;
+  }
 }
 @media screen and (min-width: 768px) {
   .filter-params__header .title {
@@ -402,7 +409,7 @@ svg {
   display: inline-flex;
   flex-direction: column;
   gap: 24px;
-  min-width: 352px;
+  width: 100%;
 }
 @media screen and (min-width: 768px) {
   .filter-params .parameters {
@@ -493,41 +500,39 @@ svg {
   font-weight: 400;
 }
 
-#sideFilterPanelOpen,
-#sideFilterPanelClose {
-  display: none;
-}
-
-.side-menu-btn--open {
+.panel-buttons {
   display: none;
 }
 @media screen and (max-width: 768px) {
-  .side-menu-btn--open {
+  .panel-buttons {
     float: right;
-    margin-right: 16px;
-    margin-top: 16px;
-    border-radius: 16px;
-    padding: 12px;
-    background: #ffffff;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0px 3px 18px 0px rgba(36, 36, 44, 0.1);
+    display: flex;
+    gap: 12px;
+    margin: 8px 16px 0;
   }
 }
 
+.panel-btn {
+  display: flex;
+  padding: 12px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0px 3px 18px 0px rgba(36, 36, 44, 0.16);
+}
+.panel-btn--dark {
+  border-radius: 50%;
+  background: #24242c;
+  color: #fff;
+}
+
+.panel-close {
+  display: flex;
+  padding: 4px;
+}
 @media screen and (min-width: 768px) {
-  .side-menu-btn--close {
+  .panel-close {
     display: none;
   }
-}
-
-#sideFilterPanelOpen:checked ~ * .filter-params {
-  transform: translateX(0);
-}
-
-#sideFilterPanelOpen:checked ~ .side-menu-btn--open {
-  display: none;
 }
 
 .search {
@@ -546,6 +551,11 @@ svg {
   flex-grow: 1;
   display: flex;
   gap: 24px;
+}
+@media screen and (max-width: 480px) {
+  .search .wrapper {
+    gap: 8px;
+  }
 }
 .search .input {
   flex-grow: 1;
@@ -573,6 +583,7 @@ svg {
 .search .select {
   appearance: none;
   flex: 1;
+  min-width: 0;
   padding: 16px;
   border-radius: 8px;
   border: 1px solid #e4e8f6;
@@ -591,61 +602,11 @@ svg {
   box-shadow: 0px 4px 16px 0px rgba(36, 36, 44, 0.2);
 }
 
-#searchingPanelOpen,
-#searchingPanelClose {
-  display: none;
-}
-
-.searching-btn--open {
-  display: none;
-}
-@media screen and (max-width: 768px) {
-  .searching-btn--open {
-    float: right;
-    margin-top: 16px;
-    margin-right: 32px;
-    border-radius: 48px;
-    background: #24242c;
-    padding: 12px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    fill: #ffffff;
-    box-shadow: 0px 5px 18px 0px rgba(36, 36, 44, 0.24);
-  }
-}
-.searching-btn--open .icon {
-  fill: inherit;
-}
-
-.searching-btn--close {
-  display: none;
-}
-@media screen and (max-width: 768px) {
-  .searching-btn--close {
-    align-items: center;
-    margin-right: 24px;
-  }
-}
-
-#searchingPanelOpen:checked ~ * .searching-btn--close {
-  display: inline-flex;
-}
-@media screen and (min-width: 768px) {
-  #searchingPanelOpen:checked ~ * .searching-btn--close {
-    display: none;
-  }
-}
-
-#searchingPanelOpen:checked ~ * .search .container {
-  display: flex;
-}
-
 .search-results {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  padding: 8px 32px 16px;
+  padding: 8px 16px 16px;
 }
 @media screen and (min-width: 768px) {
   .search-results {
@@ -795,7 +756,7 @@ svg {
 }
 @media screen and (min-width: 1024px) {
   .product-card__main .image {
-    width: 484px;
+    width: 100%;
     height: 216px;
     margin-bottom: 8px;
   }
@@ -1062,25 +1023,15 @@ svg {
 }
 
 .products {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 8px;
-  padding: 8px 16px;
+  padding: 8px;
 }
 @media screen and (min-width: 768px) {
   .products {
-    row-gap: 16px;
-  }
-}
-.products__item {
-  flex: 1;
-  min-width: 400px;
-  max-width: 425px;
-}
-@media screen and (min-width: 1024px) {
-  .products__item {
-    width: 502px;
+    gap: 16px;
+    padding: 8px 16px 32px;
   }
 }
 
@@ -1162,7 +1113,7 @@ svg {
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 999;
-  padding: 32px 22px;
+  padding: 24px 22px 0;
   background-color: #ffffff;
   border: none;
   border-radius: 8px;
@@ -1195,9 +1146,14 @@ svg {
   align-items: center;
 }
 .popup__body {
-  padding: 32px 0;
+  padding: 24px 0;
   display: flex;
   gap: 16px;
+}
+@media screen and (max-width: 768px) {
+  .popup__body {
+    padding: 16px 0;
+  }
 }
 @media screen and (max-width: 768px) {
   .popup__body {
@@ -1214,6 +1170,7 @@ svg {
 @media screen and (max-width: 768px) {
   .popup__body .image {
     width: 100%;
+    height: 120px;
   }
 }
 .popup__body .image .img {
@@ -1239,11 +1196,6 @@ svg {
   display: flex;
   border-bottom: 1px solid var(--Blue-gray-400, #9999ad);
 }
-@media screen and (max-width: 768px) {
-  .popup__body .product .general-info {
-    flex-direction: column;
-  }
-}
 .popup__body .product .general-info .name,
 .popup__body .product .general-info .price {
   flex-basis: 50%;
@@ -1266,18 +1218,8 @@ svg {
 .popup__body .product .general-info .price {
   align-items: flex-end;
 }
-@media screen and (max-width: 768px) {
-  .popup__body .product .general-info .price {
-    align-items: flex-start;
-  }
-}
 .popup__body .product .general-info .price__value {
   text-align: right;
-}
-@media screen and (max-width: 768px) {
-  .popup__body .product .general-info .price__value {
-    text-align: left;
-  }
 }
 .popup__body .product .sub-info {
   flex-basis: 100%;
@@ -1286,12 +1228,7 @@ svg {
   justify-content: space-between;
   padding: 8px 0;
   margin-bottom: 16px;
-}
-@media screen and (max-width: 768px) {
-  .popup__body .product .sub-info {
-    flex-direction: column;
-    align-items: start;
-  }
+  flex-wrap: wrap;
 }
 .popup__body .product .sub-info .rate {
   color: var(--Blue-500, #1d2a58);
@@ -1342,13 +1279,6 @@ svg {
   border: none;
   display: flex;
   flex-wrap: wrap;
-}
-@media screen and (max-width: 768px) {
-  .popup__body .product .date-picker {
-    flex-direction: column;
-  }
-}
-.popup__body .product .date-picker {
   padding: 0;
   position: relative;
   color: var(--Blue-gray-600, #6d6d88);
@@ -1364,16 +1294,18 @@ svg {
 .popup__body .product .date-picker .label:first-of-type {
   margin-right: 16px;
 }
-@media screen and (max-width: 768px) {
-  .popup__body .product .date-picker .label:first-of-type {
-    margin-right: 0;
-  }
-}
 .popup__body .product .date-picker .label .input {
   width: 100%;
   color: #363644;
   text-align: left;
   padding: 8px 8px 8px 16px;
+}
+@media screen and (max-width: 480px) {
+  .popup__body .product .date-picker .label .input {
+    padding-left: 8px;
+  }
+}
+.popup__body .product .date-picker .label .input {
   border-radius: 8px;
   border: 1px solid var(--Blue-gray-400, #9999ad);
   background: var(--Primary-white, #fff);
@@ -1492,6 +1424,12 @@ svg {
   font-weight: 700;
   line-height: 24px;
 }
+.popup__footer {
+  position: sticky;
+  bottom: 0;
+  padding: 8px 0;
+  background-color: #ffffff;
+}
 .popup__footer .form-submit {
   border-radius: 8px;
   background: #514eff;
@@ -1512,7 +1450,7 @@ svg {
   letter-spacing: 0.28px;
   text-align: center;
   display: block;
-  padding: 14px;
+  padding: 8px;
   text-decoration: underline;
 }
 

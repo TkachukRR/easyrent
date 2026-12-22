@@ -7,14 +7,13 @@
 
   .container {
     display: flex;
-    gap: 10px;
+    flex-direction: column;
+    gap: 24px;
     align-items: center;
     justify-content: center;
 
-    position: relative;
-
-    @media screen and (min-width: $desktop) {
-      position: static;
+    @media screen and (min-width: $tablet) {
+      flex-direction: row;
     }
   }
 
@@ -29,36 +28,18 @@
     }
 
     .img {
+      @media screen and (max-width: $tablet) {
+        height: 240px;
+      }
+
       object-fit: cover;
       border-radius: 8px;
       overflow: hidden;
     }
   }
+
   &__description {
     flex: 1;
-    position: absolute;
-
-    @media screen and (max-width: $desktop) {
-      z-index: 1;
-      padding: 12px;
-      &:before {
-        content: '';
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        height: 100%;
-        width: 100%;
-        background-color: $bg-color-tertiary;
-        opacity: 0.65;
-        border-radius: 16px;
-        z-index: -1;
-      }
-    }
-
-    @media screen and (min-width: $desktop) {
-      position: static;
-    }
 
     .item {
       max-width: 300px;

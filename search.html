@@ -48,34 +48,28 @@
         Powrót na stronę główną
       </a>
 
-      <input type="radio" name="searching" id="searchingPanelOpen" />
-      <label for="searchingPanelOpen" class="searching-btn--open">
-        <svg class="icon" height="24" width="24">
-          <use href="images/icons.svg#icon-search-2"></use>
-        </svg>
-      </label>
-
-      <input type="radio" name="sideFilterPanel" id="sideFilterPanelOpen" />
-      <label for="sideFilterPanelOpen" class="side-menu-btn--open">
-        <svg class="icon" height="24" width="24">
-          <use href="images/icons.svg#icon-filter"></use>
-        </svg>
-      </label>
+      <div class="panel-buttons">
+        <button type="button" class="panel-btn" aria-controls="filterPanel" aria-expanded="false" aria-label="Filtry">
+          <svg class="icon" height="24" width="24">
+            <use href="images/icons.svg#icon-filter"></use>
+          </svg>
+        </button>
+        <button type="button" class="panel-btn panel-btn--dark" aria-controls="searchPanel" aria-expanded="false" aria-label="Szukaj">
+          <svg class="icon" height="24" width="24">
+            <use href="images/icons.svg#icon-search-2"></use>
+          </svg>
+        </button>
+      </div>
 
       <div class="wrapper">
-        <aside class="filter-params">
+        <aside class="filter-params" id="filterPanel">
           <div class="filter-params__header">
             <h2 class="title">Filtry</h2>
-            <label for="sideFilterPanelClose" class="side-menu-btn--close">
+            <button type="button" class="panel-close" aria-label="Zamknij filtry">
               <svg class="icon" height="24" width="24">
                 <use href="images/icons.svg#icon-close"></use>
               </svg>
-            </label>
-            <input
-              type="radio"
-              name="sideFilterPanel"
-              id="sideFilterPanelClose"
-            />
+            </button>
           </div>
 
           <form class="parameters" id="filters">
@@ -155,14 +149,7 @@
         </aside>
 
         <div class="content">
-          <section class="search">
-            <input type="radio" name="searching" id="searchingPanelClose" />
-            <label for="searchingPanelClose" class="searching-btn--close">
-              <svg class="icon" height="24" width="24">
-                <use href="images/icons.svg#icon-close"></use>
-              </svg>
-            </label>
-
+          <section class="search" id="searchPanel">
             <div class="container">
               <form class="form-search" action="search.html">
                 <label class="input">

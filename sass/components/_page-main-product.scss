@@ -20,6 +20,22 @@
     }
   }
 
+  // Shortcut to the order form, which is far below the photos on phones.
+  .book-link {
+    margin: 4px 0 8px;
+    padding: 8px 24px;
+    border-radius: 8px;
+    background: $bg-color-accent-dark;
+    color: $text-color-btn;
+    font-size: $font-size-s;
+    font-weight: $font-weight-semi;
+    line-height: $line-height-m;
+
+    @media screen and (min-width: 1200px) {
+      display: none;
+    }
+  }
+
   .back-link {
     display: inline-flex;
     align-items: center;
@@ -34,7 +50,7 @@
     flex-direction: column;
     gap: 8px;
     align-items: center;
-    @media screen and (min-width: 1439px) {
+    @media screen and (min-width: 1200px) {
       flex-direction: row;
       gap: 17px;
       align-items: flex-start;
@@ -71,12 +87,19 @@
       }
     }
     .content {
+      min-width: 0;
       max-width: 758px;
       width: 100%;
     }
 
     .side {
+      width: 100%;
       max-width: 548px;
+      scroll-margin-top: 16px;
+
+      @media screen and (min-width: 1200px) {
+        flex: 0 0 480px;
+      }
     }
   }
 }
