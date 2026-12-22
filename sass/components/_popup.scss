@@ -1,3 +1,5 @@
+@use '../utils' as *;
+
 .popup {
   top: 50%;
   left: 50%;
@@ -21,11 +23,11 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid var(--Blue-gray-300, #bbbbc9);
+    border-bottom: 1px solid $blue-gray-300;
     padding-bottom: 16px;
 
     .title {
-      color: var(--Grey-400, #363644);
+      color: $text-color-primary;
       font-family: 'Source Sans Pro';
       font-size: 24px;
       font-style: normal;
@@ -80,7 +82,7 @@
 
       gap: 12px;
 
-      color: var(--Grey-500, #24242c);
+      color: $text-color-secondary;
       font-size: 20px;
       font-weight: 600;
       line-height: 32px;
@@ -91,7 +93,7 @@
         padding: 0;
         border: none;
         display: flex;
-        border-bottom: 1px solid var(--Blue-gray-400, #9999ad);
+        border-bottom: 1px solid $blue-gray-400;
 
         .name,
         .price {
@@ -100,7 +102,7 @@
           display: flex;
           flex-direction: column-reverse;
 
-          color: var(--Blue-gray-600, #6d6d88);
+          color: $text-color-blue-gray-600;
           font-size: 14px;
           font-weight: 400;
           line-height: 20px;
@@ -109,7 +111,7 @@
             background-color: inherit;
             border: none;
 
-            color: var(--Grey-500, #24242c);
+            color: $text-color-secondary;
             font-size: 20px;
             font-weight: 600;
             line-height: 32px;
@@ -138,7 +140,7 @@
         flex-wrap: wrap;
 
         .rate {
-          color: var(--Blue-500, #1d2a58);
+          color: $text-color-blue-500;
           font-size: 16px;
           font-weight: 600;
           line-height: 20px;
@@ -162,16 +164,16 @@
             }
 
             &::-webkit-meter-optimum-value {
-              background: #fdc500;
+              background: $color-rating;
             }
 
             &:-moz-meter-optimum::-moz-meter-bar {
-              background: #fdc500;
+              background: $color-rating;
             }
           }
 
           .value {
-            color: var(--Blue-gray-600, #6d6d88);
+            color: $text-color-blue-gray-600;
             line-height: 32px;
 
             @media screen and (max-width: $tablet - 1px) {
@@ -181,7 +183,7 @@
         }
 
         .service {
-          color: var(--Blue-400, #364ea3);
+          color: $text-color-blue-400;
           font-size: 14px;
           font-weight: 400;
           line-height: 20px;
@@ -202,7 +204,7 @@
 
         position: relative;
 
-        color: var(--Blue-gray-600, #6d6d88);
+        color: $text-color-blue-gray-600;
         font-size: 14px;
         font-weight: 400;
         line-height: 20px;
@@ -228,8 +230,8 @@
             }
 
             border-radius: 8px;
-            border: 1px solid var(--Blue-gray-400, #9999ad);
-            background: var(--Primary-white, #fff);
+            border: 1px solid $blue-gray-400;
+            background: $white;
 
             display: flex;
             justify-content: space-between;
@@ -241,7 +243,7 @@
               align-items: center;
 
               border-radius: 4px;
-              background: var(--Blue-gray-100, #e8e8ed);
+              background: $blue-gray-100;
               box-shadow: 0px 2px 2.8px 0px rgba(73, 73, 91, 0.08);
             }
           }
@@ -254,7 +256,7 @@
         &__error {
           flex-basis: 100%;
           padding-top: 8px;
-          color: #c81e1e;
+          color: $color-error;
           font-size: 16px;
 
           &:empty {
@@ -274,7 +276,7 @@
           &__label {
             display: block;
             padding: 8px 0;
-            border-bottom: 1px solid #d2d2db;
+            border-bottom: 1px solid $blue-gray-200;
             margin-bottom: 8px;
 
             color: $text-color-blue-gray-600;
@@ -287,8 +289,8 @@
             max-width: 100%;
             padding: 12px 8px;
             border-radius: 8px;
-            border: 1px solid #9999ad;
-            background: #fff;
+            border: 1px solid $blue-gray-400;
+            background: $white;
             color: inherit;
             font: inherit;
             font-size: 16px;
@@ -302,10 +304,10 @@
           &__label {
             display: block;
             padding: 8px 0;
-            border-bottom: 1px solid #d2d2db;
+            border-bottom: 1px solid $blue-gray-200;
             margin-bottom: 8px;
 
-            color: var(--Blue-gray-600, #6d6d88);
+            color: $text-color-blue-gray-600;
             font-size: 14px;
             font-weight: 400;
             line-height: 20px;
@@ -327,8 +329,8 @@
               width: 40px;
               padding: 12px 0;
               border-radius: 8px;
-              border: 1px solid var(--Blue-gray-400, #9999ad);
-              background: var(--Primary-white, #fff);
+              border: 1px solid $blue-gray-400;
+              background: $white;
               box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
               text-align: center;
             }
@@ -348,13 +350,13 @@
 
           &__label {
             padding: 8px 0;
-            border-bottom: 1px solid #d2d2db;
+            border-bottom: 1px solid $blue-gray-200;
             margin-bottom: 8px;
 
             display: flex;
             justify-content: end;
 
-            color: var(--Blue-gray-800, #202028);
+            color: $text-color-blue-gray-800;
             font-size: 14px;
             font-style: normal;
             font-weight: 400;
@@ -391,7 +393,7 @@
       padding: 8px 24px;
       width: 100%;
 
-      color: var(--Primary-white, #fff);
+      color: $text-color-white;
       text-align: center;
       font-size: 16px;
       font-weight: 600;

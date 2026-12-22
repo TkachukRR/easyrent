@@ -1,3 +1,5 @@
+@use '../utils' as *;
+
 %logo {
   font-family: $font-family-logo;
   transition: $color-transition-primary;

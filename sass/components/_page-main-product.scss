@@ -1,7 +1,9 @@
+@use '../utils' as *;
+
 .main {
   padding-top: 20px;
   flex: 1;
-  background-color: #fff;
+  background-color: $white;
   overflow: hidden;
   position: relative;
 

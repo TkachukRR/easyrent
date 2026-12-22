@@ -1,3 +1,5 @@
+@use '../utils' as *;
+
 .gallery {
   &__side--single .image {
     width: 100%;

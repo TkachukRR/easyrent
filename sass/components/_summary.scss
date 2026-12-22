@@ -1,7 +1,9 @@
+@use '../utils' as *;
+
 .summary {
   &__title {
     padding: 16px 0;
-    border-bottom: 1px solid #bbbbc9;
+    border-bottom: 1px solid $blue-gray-300;
     margin-bottom: 28px;
     font-size: 20px;
     font-weight: 600;
@@ -9,7 +11,7 @@
   }
 
   &__shops {
-    border-bottom: 1px solid #bbbbc9;
+    border-bottom: 1px solid $blue-gray-300;
     margin-bottom: 16px;
   }
 
@@ -17,7 +19,7 @@
     font-size: 16px;
     font-weight: 600;
     line-height: 20px;
-    color: #6d6d88;
+    color: $text-color-blue-gray-600;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -28,26 +30,26 @@
     font-size: 20px;
     font-weight: 700;
     line-height: 24px;
-    color: #202028;
-    background-color: #fff;
+    color: $text-color-blue-gray-800;
+    background-color: $white;
     padding: 8px 16px;
     width: 140px;
     text-align: right;
     border-radius: 8px;
-    border: 1px solid #202028;
+    border: 1px solid $blue-gray-800;
   }
 
   &__submit {
     border-radius: 8px;
-    background: #bab9c5;
+    background: $color-disabled;
     padding: 8px 24px;
     width: 100%;
-    background: #514eff;
+    background: $violet-500;
     text-align: center;
     font-size: 16px;
     font-weight: 600;
     line-height: 32px;
-    color: #efeff0;
+    color: $text-color-btn;
   }
 
   .shop {
@@ -57,7 +59,7 @@
       font-weight: 600;
       line-height: 24px;
       border-radius: 4px;
-      background: #ffffff;
+      background: $white;
     }
 
     &__total-price {

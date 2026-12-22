@@ -1,10 +1,12 @@
+@use '../utils' as *;
+
 .instruction {
   .title {
     padding: 48px 0 16px;
     margin-bottom: 8px;
     text-align: center;
 
-    background: linear-gradient(90deg, #364ea3 0%, #785ee9 104.66%);
+    background: linear-gradient(90deg, $blue-400 0%, #785ee9 104.66%);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -35,7 +37,7 @@
 
     padding: 16px;
     border-radius: 16px;
-    background: #fff;
+    background: $white;
     box-shadow: 0px 2px 18px 0px rgba(107, 125, 219, 0.12);
     text-align: center;
 

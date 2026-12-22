@@ -1,3 +1,5 @@
+@use '../utils' as *;
+
 .opinions {
   padding: 8px 0;
   width: 100%;
@@ -26,7 +28,7 @@
     line-height: 20px;
     letter-spacing: 0.02em;
     text-decoration: underline;
-    color: #364ea3;
+    color: $text-color-blue-400;
     cursor: pointer;
   }
 
@@ -40,7 +42,7 @@
     display: none;
     padding: 16px 24px;
     border-radius: 16px;
-    background-color: #fff;
+    background-color: $white;
     box-shadow: 0px 5px 18px 0px #24242c0f;
 
     &:nth-child(-n + 3) {

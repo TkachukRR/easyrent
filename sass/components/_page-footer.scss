@@ -1,3 +1,6 @@
+@use '../utils' as *;
+@use 'logo';
+
 .footer {
   background-color: $bg-color-secondary;
   color: $text-color-footer;

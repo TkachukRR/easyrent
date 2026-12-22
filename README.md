@@ -18,13 +18,13 @@ Responsive HTML/SCSS markup for EasyRent, a web service for quick and easy sport
 ## Features
 
 - **Adaptive layout** from 320 px, with mobile (480px), tablet (768px) and desktop (1024px) breakpoints.
-- **Component-based SCSS.** One partial per UI block (`sass/components/`), one entry file per page (`sass/pages/`), and shared variables, breakpoints and helpers (`sass/utils/`).
+- **Component-based SCSS.** One partial per UI block (`sass/components/`), one entry file per page (`sass/pages/`), and shared values and helpers (`sass/utils/`). The colours come from one palette (`_variables.scss`); each partial names what it uses with `@use`.
 - **Clickable demo path:** home → search → product or pop-up → cart. The search, filters and sorting live in the page address, so a link opens the same list.
 - **Plain JavaScript modules** (`js/`, no framework, no bundler) fill `<template>` elements from a small fictional catalogue (`js/data.js`). The cart and favourites are kept in `localStorage`; nothing is sent anywhere.
 - **Date range calendar** (`js/calendar.js`) with unavailable days, used in the pop-up and on the product page. A Leaflet map shows the shop.
 - **Small CSS animations** (`sass/components/_motion.scss`): hover, appearing cards and pop-up. They are off when the system asks for less motion.
 - **WebP images** and an SVG icon sprite (`images/icons.svg`).
-- **Compiled CSS** in regular and minified form, with source maps (`css/`).
+- **Compiled CSS** in regular and minified form, with source maps (`css/`); the pages load the minified files.
 - **Accessible:** WCAG 2.2 AA contrast, Polish `lang`, headings in order, names for icon-only buttons and links, labelled form controls. Lighthouse accessibility and SEO are 1.00 on all four pages, and pa11y finds no errors.
 
 ## Problems and solutions
