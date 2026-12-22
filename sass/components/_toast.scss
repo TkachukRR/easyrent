@@ -1,0 +1,30 @@
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 10;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 12px 24px;
+  border-radius: 8px;
+  background: $bg-color-secondary;
+  border: 1px solid $text-color-blue-gray-500;
+  box-shadow: 0px 4px 16px 0px rgba(36, 36, 44, 0.3);
+  color: $text-color-white;
+  font-size: $font-size-s;
+  line-height: $line-height-s;
+
+  transform: translate(-50%, 24px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 0.25s ease-out,
+    opacity 0.25s ease-out,
+    visibility 0.25s;
+
+  &--visible {
+    transform: translate(-50%, 0);
+    opacity: 1;
+    visibility: visible;
+  }
+}

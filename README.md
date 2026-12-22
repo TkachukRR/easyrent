@@ -11,15 +11,17 @@ Responsive HTML/SCSS markup for EasyRent, a web service for quick and easy sport
 | Page | Live | Contents |
 |---|---|---|
 | `index.html` | [Home](https://easyrent-service.netlify.app/) | Hero, popular sports, how it works, frequently searched, information |
-| `search.html` | [Search](https://easyrent-service.netlify.app/search.html) | Search form, side filter, search results, pop-up |
-| `product-page.html` | [Product](https://easyrent-service.netlify.app/product-page.html) | Product gallery, description, specification, ratings and opinions, more products |
-| `cart.html` | [Cart](https://easyrent-service.netlify.app/cart.html) | Cart, order summary |
+| `search.html` | [Search](https://easyrent-service.netlify.app/search.html) | Search form, filters by sport and shop, sorting, results, reservation pop-up with a calendar |
+| `product-page.html` | [Product](https://easyrent-service.netlify.app/product-page.html) | Gallery, shop with a map, sizes, description, order form with a calendar, opinions, more products |
+| `cart.html` | [Cart](https://easyrent-service.netlify.app/cart.html) | Products by shop, order summary, empty and finished states |
 
 ## Features
 
 - **Adaptive layout** with mobile (480px), tablet (768px) and desktop (1024px) breakpoints.
 - **Component-based SCSS.** One partial per UI block (`sass/components/`), one entry file per page (`sass/pages/`), and shared variables, breakpoints and helpers (`sass/utils/`).
-- **HTML and SCSS with a few small inline scripts** (home slider, search pop-up) and a Leaflet map on the product page. Ready to drop into Blazor components.
+- **Clickable demo path:** home → search → product or pop-up → cart. The search, filters and sorting live in the page address, so a link opens the same list.
+- **Plain JavaScript modules** (`js/`, no framework, no bundler) fill `<template>` elements from a small fictional catalogue (`js/data.js`). The cart and favourites are kept in `localStorage`; nothing is sent anywhere.
+- **Date range calendar** (`js/calendar.js`) with unavailable days, used in the pop-up and on the product page. A Leaflet map shows the shop.
 - **WebP images** and an SVG icon sprite (`images/icons.svg`).
 - **Compiled CSS** in regular and minified form, with source maps (`css/`).
 - **Accessible:** WCAG 2.2 AA contrast, Polish `lang`, headings in order, names for icon-only buttons and links, labelled form controls. Lighthouse accessibility and SEO are 1.00 on all four pages, and pa11y finds no errors.
@@ -35,7 +37,10 @@ The markup was written in 2024. In December 2026 it was audited with Lighthouse 
 | Headings jumped from h1 to h3 and h4; icon-only links and buttons (cart, close, edit, delete) had no name; the location select and the pop-up fieldsets had no label. | Headings in order with the same visual size (checked with pixel diffs), `aria-label`s and visually hidden legends. |
 | The rating stars in the search pop-up never showed: the mask pointed at `css/images/star.svg`, which does not exist. | The path is `../images/star.svg`. |
 | Recompiling `sass/` with the current Dart Sass does not reproduce the committed `css/` (rule order and some selectors differ). | The differences were reviewed and turned out harmless. `scripts/build-css.sh` now compiles with a pinned Sass version, and CI fails when `css/` does not match `sass/` ([ADR 0003](docs/adr/0003-compile-css-with-a-pinned-sass.md)). |
-| No checks at all. | `quality.yml`: gitleaks, Lighthouse and pa11y on all four pages for every pull request. |
+| Most links led nowhere, the pop-up opened by itself over the results, the calendar on the product page was a placeholder and the one in the pop-up showed the weekday number instead of the date. | A working path from the home page to the cart with one calendar component. Pages outside the demo (log in, terms) say so in a short message. |
+| On phones a decorative gradient covered half of the product page and blocked the taps on the order form. | It covers only the product list it belongs to and lets clicks through. |
+| The forest photo was 2731 × 4096 px and 1.2 MB, shown at 544 px. | Resized to 1088 px, 0.2 MB. |
+| No checks at all. | `quality.yml`: gitleaks, Lighthouse and pa11y on all pages, the open pop-up and a filled cart for every pull request. |
 
 ## Tech stack
 
@@ -62,6 +67,7 @@ Run them locally with `npx @lhci/cli@0.16.1 autorun` and, with the folder served
 
 ```
 ├── index.html, search.html, product-page.html, cart.html
+├── js/               # demo catalogue, search, calendar, product, cart
 ├── sass/
 │   ├── components/   # UI blocks (header, navigation, product card, popup, …)
 │   ├── pages/        # entry file per page

@@ -29,6 +29,7 @@
     &__side_right {
       display: inline-flex;
       align-items: center;
+      gap: 8px;
     }
   }
 
@@ -64,7 +65,7 @@
 
         .img {
           object-fit: cover;
-          object-position: right;
+          object-position: center;
           width: 100%;
           height: 100%;
         }
@@ -113,12 +114,14 @@
           font-size: 14px;
           font-weight: 400;
           line-height: 20px;
+          gap: 16px;
           color: #6d6d88;
           margin-bottom: 8px;
 
           & .row {
             &__value {
               color: #202028;
+              text-align: right;
             }
 
             &__price {

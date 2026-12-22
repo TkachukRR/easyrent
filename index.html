@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>EasyRent</title>
     <meta name="description" content="EasyRent: wypożyczalnia sprzętu sportowego online. Znajdź sprzęt, zarezerwuj go i odbierz w wypożyczalni." />
-    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"
@@ -20,21 +20,22 @@
       href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./css/home.min.css" />
+    <link rel="stylesheet" href="css/home.min.css" />
   </head>
   <body>
     <header class="header">
       <nav class="container">
-        <a href="/index.html" class="logo">EasyRent</a>
+        <a href="index.html" class="logo">EasyRent</a>
         <ul class="navigation">
           <li class="navigation__item">
-            <a href="/cart.html" aria-label="Koszyk" class="btn">
+            <a href="cart.html" aria-label="Koszyk" class="btn cart">
               <svg class="icon" height="24" width="24">
-                <use xlink:href="images/icons.svg#icon-cart"></use>
+                <use href="images/icons.svg#icon-cart"></use>
               </svg>
+              <span class="cart__counter" hidden></span>
             </a>
           </li>
-          <li class="navigation__item"><a href="#" class="btn">zaloguj</a></li>
+          <li class="navigation__item"><button type="button" class="btn" data-not-in-demo>zaloguj</button></li>
         </ul>
       </nav>
     </header>
@@ -54,12 +55,12 @@
         </div>
         <ul class="images">
           <li class="images__item">
-            <img src="/images/bike.webp" alt="bike" width="268" height="382" />
+            <img src="images/bike.webp" alt="Rowerzysta na górskiej drodze" width="268" height="382" />
           </li>
           <li class="images__item">
             <img
-              src="/images/skiing.webp"
-              alt="skiing"
+              src="images/skiing.webp"
+              alt="Narciarz w skoku"
               width="268"
               height="382"
             />
@@ -69,28 +70,24 @@
 
       <section class="search">
         <div class="container">
-          <form class="form-search" action="/search.html">
+          <form class="form-search" action="search.html">
             <label class="input">
               <svg class="icon" height="24" width="24">
-                <use xlink:href="images/icons.svg#icon-search"></use>
+                <use href="images/icons.svg#icon-search"></use>
               </svg>
               <input
-                type="text"
+                type="search"
                 name="search"
                 placeholder="Jakiego produktu szukasz?"
-                required
               />
             </label>
 
             <div class="wrapper">
-              <select class="select" name="location" required="required" aria-label="Lokalizacja">
-                <option value="">Lokalizacja</option>
-                <option value="1">location 1</option>
-                <option value="2">location 2</option>
-                <option value="3">location 3</option>
-                <option value="4">location 4</option>
-                <option value="5">location 5</option>
-                <option value="6">location 6</option>
+              <select class="select" name="location" aria-label="Lokalizacja">
+                <option value="">Wszystkie miasta</option>
+                <option>Warszawa</option>
+                <option>Kraków</option>
+                <option>Zakopane</option>
               </select>
 
               <button class="btn" type="submit">Szukaj</button>
@@ -104,19 +101,19 @@
         <ul class="list">
           <li class="list__item card">
             <svg class="card__icon icon" height="56" width="56">
-              <use xlink:href="images/icons.svg#icon-search"></use>
+              <use href="images/icons.svg#icon-search"></use>
             </svg>
             <h3 class="card__title">Odkryj i wybierz</h3>
             <p class="card__text">
               Rozpocznij swoje poszukiwania, wybierając dogodną lokalizację
               naszej wypożyczalni, która jest najbliżej Ciebie i oferuje
-              dokładnie to czego potzrebujesz.
+              dokładnie to czego potrzebujesz.
             </p>
           </li>
 
           <li class="list__item card">
             <svg class="card__icon icon" height="56" width="56">
-              <use xlink:href="images/icons.svg#icon-calendar"></use>
+              <use href="images/icons.svg#icon-calendar"></use>
             </svg>
             <h3 class="card__title">Zarezerwuj i opłać</h3>
             <p class="card__text">
@@ -127,7 +124,7 @@
           </li>
           <li class="list__item card">
             <svg class="card__icon icon" height="56" width="56">
-              <use xlink:href="images/icons.svg#icon-emotion"></use>
+              <use href="images/icons.svg#icon-emotion"></use>
             </svg>
             <h3 class="card__title">Odbierz z wypożyczalni</h3>
             <p class="card__text">
@@ -145,31 +142,25 @@
 
           <ul class="list scrollbar--hidden">
             <li class="list__item">
-              <button type="button" class="btn">Rower górski</button>
+              <a class="btn" href="search.html?search=Rower%20miejski">Rower miejski</a>
             </li>
             <li class="list__item">
-              <button type="button" class="btn">Kajak</button>
+              <a class="btn" href="search.html?search=Rower%20szosowy">Rower szosowy</a>
             </li>
             <li class="list__item">
-              <button type="button" class="btn">Raki</button>
+              <a class="btn" href="search.html?search=Narty">Narty</a>
             </li>
             <li class="list__item">
-              <button type="button" class="btn">Bieznia domowa</button>
+              <a class="btn" href="search.html?search=snowboard">Snowboard</a>
             </li>
             <li class="list__item">
-              <button type="button" class="btn">Rower stacjonarny</button>
+              <a class="btn" href="search.html?search=Rakieta%20tenisowa">Rakieta tenisowa</a>
             </li>
             <li class="list__item">
-              <button type="button" class="btn">Rakiety śnieżne</button>
+              <a class="btn" href="search.html?search=hantl">Hantle</a>
             </li>
             <li class="list__item">
-              <button type="button" class="btn">Namiot kempingowy</button>
-            </li>
-            <li class="list__item">
-              <button type="button" class="btn">Lodówka przenośna</button>
-            </li>
-            <li class="list__item">
-              <button type="button" class="btn">Nosidełka turystyczne</button>
+              <a class="btn" href="search.html?search=Zestaw%20trekkingowy">Zestaw trekkingowy</a>
             </li>
           </ul>
         </div>
@@ -181,181 +172,41 @@
         </div>
 
         <ul class="slider scrollbar--hidden" tabindex="0" aria-label="Popularne sporty">
-          <li class="slider__item sport">
-            <img
-              class="sport__img"
-              src="/images/img-1.webp"
-              alt=""
-              height="184"
-              width="384"
-            />
-            <h3 class="sport__name">Jeździectwo</h3>
+          <li class="slider__item">
+            <a class="sport" href="search.html?sport=Kolarstwo">
+              <img class="sport__img" src="images/bike.webp" alt="" height="184" width="384" loading="lazy" />
+              <h3 class="sport__name">Kolarstwo</h3>
+            </a>
           </li>
-          <li class="slider__item sport">
-            <img
-              class="sport__img"
-              src="/images/img-1.webp"
-              alt=""
-              height="184"
-              width="384"
-            />
-            <h3 class="sport__name">Jeździectwo</h3>
+          <li class="slider__item">
+            <a class="sport" href="search.html?sport=Tenis">
+              <img class="sport__img" src="images/img-1.webp" alt="" height="184" width="384" loading="lazy" />
+              <h3 class="sport__name">Tenis</h3>
+            </a>
           </li>
-          <li class="slider__item sport">
-            <img
-              class="sport__img"
-              src="/images/img-1.webp"
-              alt=""
-              height="184"
-              width="384"
-            />
-            <h3 class="sport__name">Jeździectwo</h3>
+          <li class="slider__item">
+            <a class="sport" href="search.html?sport=Je%C5%BAdziectwo">
+              <img class="sport__img" src="images/img-2.webp" alt="" height="184" width="384" loading="lazy" />
+              <h3 class="sport__name">Jeździectwo</h3>
+            </a>
           </li>
-          <li class="slider__item sport">
-            <img
-              class="sport__img"
-              src="/images/img-1.webp"
-              alt=""
-              height="184"
-              width="384"
-            />
-            <h3 class="sport__name">Jeździectwo</h3>
+          <li class="slider__item">
+            <a class="sport" href="search.html?sport=Sporty%20zimowe">
+              <img class="sport__img" src="images/img-3.webp" alt="" height="184" width="384" loading="lazy" />
+              <h3 class="sport__name">Sporty zimowe</h3>
+            </a>
           </li>
-          <li class="slider__item sport">
-            <img
-              class="sport__img"
-              src="/images/img-1.webp"
-              alt=""
-              height="184"
-              width="384"
-            />
-            <h3 class="sport__name">Jeździectwo</h3>
+          <li class="slider__item">
+            <a class="sport" href="search.html?sport=Si%C5%82ownia">
+              <img class="sport__img" src="images/img-4.webp" alt="" height="184" width="384" loading="lazy" />
+              <h3 class="sport__name">Siłownia</h3>
+            </a>
           </li>
-          <li class="slider__item sport">
-            <img
-              class="sport__img"
-              src="/images/img-1.webp"
-              alt=""
-              height="184"
-              width="384"
-            />
-            <h3 class="sport__name">Jeździectwo</h3>
-          </li>
-
-          <li class="slider__item sport">
-            <img
-              class="sport__img"
-              src="/images/img-1.webp"
-              alt=""
-              height="184"
-              width="384"
-            />
-            <h3 class="sport__name">Jeździectwo</h3>
-          </li>
-
-          <li class="slider__item sport">
-            <img
-              class="sport__img"
-              src="/images/img-2.webp"
-              alt=""
-              height="184"
-              width="384"
-            />
-            <h3 class="sport__name">Jeździectwo</h3>
-          </li>
-
-          <li class="slider__item sport">
-            <img
-              class="sport__img"
-              src="/images/img-3.webp"
-              alt=""
-              height="184"
-              width="384"
-            />
-            <h3 class="sport__name">Sporty zimowe</h3>
-          </li>
-
-          <li class="slider__item sport">
-            <img
-              class="sport__img"
-              src="/images/img-4.webp"
-              alt=""
-              height="184"
-              width="384"
-            />
-            <h3 class="sport__name">Siłownia</h3>
-          </li>
-
-          <li class="slider__item sport">
-            <img
-              class="sport__img"
-              src="/images/img-5.webp"
-              alt=""
-              height="184"
-              width="384"
-            />
-            <h3 class="sport__name">Jeździectwo</h3>
-          </li>
-
-          <li class="slider__item sport">
-            <img
-              class="sport__img"
-              src="/images/img-5.webp"
-              alt=""
-              height="184"
-              width="384"
-            />
-            <h3 class="sport__name">Jeździectwo</h3>
-          </li>
-          <li class="slider__item sport">
-            <img
-              class="sport__img"
-              src="/images/img-5.webp"
-              alt=""
-              height="184"
-              width="384"
-            />
-            <h3 class="sport__name">Jeździectwo</h3>
-          </li>
-          <li class="slider__item sport">
-            <img
-              class="sport__img"
-              src="/images/img-5.webp"
-              alt=""
-              height="184"
-              width="384"
-            />
-            <h3 class="sport__name">Jeździectwo</h3>
-          </li>
-          <li class="slider__item sport">
-            <img
-              class="sport__img"
-              src="/images/img-5.webp"
-              alt=""
-              height="184"
-              width="384"
-            />
-            <h3 class="sport__name">Jeździectwo</h3>
-          </li>
-          <li class="slider__item sport">
-            <img
-              class="sport__img"
-              src="/images/img-5.webp"
-              alt=""
-              height="184"
-              width="384"
-            />
-            <h3 class="sport__name">Jeździectwo</h3>
-          </li>
-          <li class="slider__item sport">
-            <img
-              class="sport__img"
-              src="/images/img-5.webp"
-              alt=""
-              height="184"
-              width="384"
-            />
-            <h3 class="sport__name">Jeździectwo</h3>
+          <li class="slider__item">
+            <a class="sport" href="search.html?sport=Turystyka%20piesza">
+              <img class="sport__img" src="images/nature.webp" alt="" height="184" width="384" loading="lazy" />
+              <h3 class="sport__name">Turystyka piesza</h3>
+            </a>
           </li>
         </ul>
       </section>
@@ -365,8 +216,9 @@
           <div class="information__image">
             <img
               class="img"
-              src="/images/nature.webp"
-              alt="nature"
+              src="images/nature.webp"
+              alt="Leśna droga w górach"
+              loading="lazy"
               width="544"
               height="721"
             />
@@ -394,40 +246,34 @@
           <li class="navi__item">
             <h3 class="title">Informacje</h3>
             <ul class="list">
-              <li><a class="link" href="#">Pytania</a></li>
-              <li><a class="link" href="#">Płatności</a></li>
-              <li><a class="link" href="#">Reklamacja</a></li>
+              <li><button type="button" class="link" data-not-in-demo>Pytania</button></li>
+              <li><button type="button" class="link" data-not-in-demo>Płatności</button></li>
+              <li><button type="button" class="link" data-not-in-demo>Reklamacja</button></li>
             </ul>
           </li>
 
           <li class="navi__item">
             <h3 class="title">Regulaminy</h3>
             <ul class="list">
-              <li><a class="link" href="#">Polityka prywatności</a></li>
-              <li><a class="link" href="#">Regulamin</a></li>
+              <li><button type="button" class="link" data-not-in-demo>Polityka prywatności</button></li>
+              <li><button type="button" class="link" data-not-in-demo>Regulamin</button></li>
             </ul>
           </li>
 
           <li class="navi__item">
             <h3 class="title">Kontakt</h3>
             <ul class="list">
-              <li><a class="link" href="#">O nas</a></li>
-              <li><a class="link" href="#">Kontakt</a></li>
+              <li><button type="button" class="link" data-not-in-demo>O nas</button></li>
+              <li><button type="button" class="link" data-not-in-demo>Kontakt</button></li>
             </ul>
           </li>
         </ul>
-        <a href="/index.html" class="logo">EasyRent</a>
+        <a href="index.html" class="logo">EasyRent</a>
       </nav>
     </footer>
 
-    <script>
-      // Centre the middle card inside the slider only. scrollIntoView() also
-      // scrolled the whole page down to the slider on load.
-      const slider = document.querySelector(".slider");
-      const items = slider.querySelectorAll(".slider__item");
-      const middle = items[Math.floor(items.length / 2)];
-      slider.scrollLeft =
-        middle.offsetLeft - slider.offsetLeft - (slider.clientWidth - middle.clientWidth) / 2;
-    </script>
+    <p class="toast" role="status"></p>
+
+    <script type="module" src="js/common.js"></script>
   </body>
 </html>

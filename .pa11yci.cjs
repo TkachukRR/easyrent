@@ -1,5 +1,6 @@
 // pa11y-ci configuration: WCAG 2.2 AA with axe-core and HTML_CodeSniffer,
-// against the four pages served locally. CHROME_PATH lets CI reuse the
+// against the four pages served locally, the open reservation pop-up and a cart
+// with a product in it. CHROME_PATH lets CI reuse the
 // browser preinstalled on the runner.
 const base = process.env.PA11Y_BASE_URL ?? 'http://localhost:8080';
 
@@ -16,5 +17,26 @@ module.exports = {
       args: ['--no-sandbox'],
     },
   },
-  urls: ['index', 'search', 'product-page', 'cart'].map(page => `${base}/${page}.html`),
+  urls: [
+    ...['index', 'search', 'product-page', 'cart'].map(page => `${base}/${page}.html`),
+    {
+      url: `${base}/search.html?sport=Tenis`,
+      actions: [
+        'click element [data-reserve]',
+        'click element .popup .form-submit',
+        'wait for element .popup .calendar to be visible',
+      ],
+    },
+    {
+      url: `${base}/product-page.html?id=narty`,
+      actions: [
+        'click element .calendar__nav[data-step="1"]',
+        'click element .calendar__day:nth-child(10)',
+        'click element .calendar__day:nth-child(12)',
+        'click element .order .form-submit',
+        `wait for url to be ${base}/cart.html`,
+        'wait for element .shop__item to be visible',
+      ],
+    },
+  ],
 };

@@ -43,7 +43,6 @@ a {
 
 button {
   border: none;
-  outline: none;
   background-color: inherit;
   color: currentColor;
   cursor: pointer;
@@ -61,6 +60,20 @@ img {
 
 ul {
   list-style: none;
+}
+
+fieldset {
+  border: none;
+  min-width: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid #514eff;
+  outline-offset: 2px;
 }
 
 svg {
@@ -240,6 +253,10 @@ svg {
   }
 }
 .navi__item .list .link {
+  color: #8b8ba2;
+  font: inherit;
+  text-align: left;
+  text-transform: inherit;
   transition: color 0.3s ease-out, top 0.3s;
 }
 .navi__item .list .link:hover, .navi__item .list .link:active, .navi__item .list .link:focus {
@@ -306,6 +323,25 @@ svg {
     padding-top: 40px;
   }
 }
+.main__title {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 40px;
+}
+@media screen and (min-width: 768px) {
+  .main__title {
+    font-size: 40px;
+    line-height: 48px;
+  }
+}
+.main .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #364ea3;
+  font-size: 16px;
+  line-height: 32px;
+}
 .main .container {
   display: flex;
   flex-direction: column;
@@ -319,10 +355,19 @@ svg {
     align-items: flex-start;
   }
 }
+.main .container--title {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.main .container--more {
+  position: relative;
+}
 .main .container--more::after {
   display: block;
   content: "";
-  height: 50%;
+  pointer-events: none;
+  height: 100%;
   width: 150px;
   bottom: 0;
   right: 0;
@@ -355,6 +400,9 @@ svg {
   margin-bottom: 24px;
 }
 
+.gallery__side--single .image {
+  width: 100%;
+}
 @media screen and (max-width: 839px) {
   .gallery__side {
     display: flex;
@@ -388,11 +436,19 @@ svg {
   .gallery__side {
     display: block;
     width: 100%;
+    min-height: 360px;
     position: relative;
     margin: -4px 0;
   }
+  .gallery__side--single .image .image__radio:checked + .img {
+    width: 100%;
+  }
   .gallery__side .image__radio {
-    display: none;
+    position: absolute;
+    opacity: 0;
+  }
+  .gallery__side .image__radio:focus-visible + .img {
+    outline: 2px solid #514eff;
   }
   .gallery__side .image__radio:checked + .img {
     width: 605px;
@@ -544,6 +600,79 @@ svg {
   font-weight: 600;
 }
 
+.calendar {
+  width: 100%;
+  max-width: 356px;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: #fbfbfb;
+  box-shadow: 0px 6px 16px 0px rgba(22, 4, 52, 0.09);
+  color: #363644;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+.calendar__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+}
+.calendar__title {
+  font-weight: 600;
+}
+.calendar__title::first-letter {
+  text-transform: uppercase;
+}
+.calendar__nav {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  font-size: 24px;
+  color: #364ea3;
+}
+.calendar__nav:not(:disabled):hover {
+  background: #e4e8f6;
+}
+.calendar__nav:disabled {
+  color: #ccc;
+  cursor: default;
+}
+.calendar__weekdays, .calendar__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+.calendar__weekdays {
+  padding: 8px 0 4px;
+  border-top: 1px solid #b7b7b7;
+  color: #6d6d88;
+  font-size: 14px;
+}
+.calendar__days {
+  row-gap: 4px;
+}
+.calendar__day {
+  height: 36px;
+  border-radius: 8px;
+}
+.calendar__day:disabled {
+  color: #b0b0b8;
+  cursor: default;
+}
+.calendar__day:not(:disabled):hover, .calendar__day--between {
+  background: #e4e8f6;
+}
+.calendar__day--between {
+  border-radius: 0;
+}
+.calendar__day[aria-pressed=true] {
+  background: #364ea3;
+  color: #fff;
+  font-weight: 700;
+}
+
 .order {
   box-shadow: 0px 4px 12px 0px rgba(36, 36, 44, 0.0784313725);
   border: 1px solid #98a7dd;
@@ -633,19 +762,16 @@ svg {
     justify-content: space-between;
   }
 }
-.order__calendar {
-  box-shadow: 0px 6px 16px 0px rgba(22, 4, 52, 0.0901960784);
-  background: #fbfbfb;
-  border: 1px solid #cccccc;
-  width: 356px;
-  height: 272px;
-  padding: 16px;
-  border-radius: 8px;
-  text-align: center;
-  color: #e50000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.order .calendar {
+  flex: 1;
+}
+.order__error {
+  color: #c81e1e;
+  font-size: 16px;
+  line-height: 24px;
+}
+.order__error:empty {
+  display: none;
 }
 .order__totals {
   padding-top: 16px;
@@ -693,7 +819,7 @@ svg {
   font-weight: 700;
   line-height: 24px;
   border-radius: 8px;
-  width: 140px;
+  min-width: 140px;
   text-align: right;
 }
 .order .form-submit {
@@ -721,9 +847,6 @@ svg {
     align-items: center;
     gap: 24px;
   }
-}
-.form .quantity {
-  flex-basis: 50%;
 }
 .form .quantity__label {
   display: block;
@@ -853,7 +976,7 @@ svg {
   border-color: transparent;
 }
 .rating meter::-webkit-meter-bar, .rating meter::-webkit-meter-optimum-value {
-  mask: url("../../images/star.svg");
+  mask: url("../images/star.svg");
   mask-size: 1rem;
   mask-repeat: repeat-x;
 }
@@ -943,6 +1066,8 @@ svg {
   }
 }
 .product-card__main .image {
+  display: block;
+  flex-shrink: 0;
   border-radius: 8px;
   background: lightgray 50%;
   overflow: hidden;
@@ -974,7 +1099,7 @@ svg {
 }
 .product-card__main .image img {
   object-fit: cover;
-  object-position: right;
+  object-position: center;
   width: 100%;
   height: 100%;
 }
@@ -1014,9 +1139,14 @@ svg {
 .product-card__main .title__btn {
   display: flex;
   align-items: center;
+  padding: 8px;
+  margin: -8px;
 }
 .product-card__main .title__btn svg {
   fill: #82829b;
+}
+.product-card__main .title__btn[aria-pressed=true] svg {
+  fill: #d6336c;
 }
 .product-card__main .available {
   color: #82829b;
@@ -1273,6 +1403,31 @@ svg {
     justify-content: space-around;
     gap: 0;
   }
+}
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 10;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 12px 24px;
+  border-radius: 8px;
+  background: #24242c;
+  border: 1px solid #82829b;
+  box-shadow: 0px 4px 16px 0px rgba(36, 36, 44, 0.3);
+  color: #fff;
+  font-size: 16px;
+  line-height: 24px;
+  transform: translate(-50%, 24px);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.25s ease-out, opacity 0.25s ease-out, visibility 0.25s;
+}
+.toast--visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  visibility: visible;
 }
 
 /*# sourceMappingURL=product-page.css.map */

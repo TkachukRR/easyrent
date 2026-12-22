@@ -42,7 +42,6 @@ a {
 
 button {
   border: none;
-  outline: none;
   background-color: inherit;
   color: currentColor;
   cursor: pointer;
@@ -60,6 +59,20 @@ img {
 
 ul {
   list-style: none;
+}
+
+fieldset {
+  border: none;
+  min-width: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid #514eff;
+  outline-offset: 2px;
 }
 
 svg {
@@ -239,6 +252,10 @@ svg {
   }
 }
 .navi__item .list .link {
+  color: #8b8ba2;
+  font: inherit;
+  text-align: left;
+  text-transform: inherit;
   transition: color 0.3s ease-out, top 0.3s;
 }
 .navi__item .list .link:hover, .navi__item .list .link:active, .navi__item .list .link:focus {
@@ -639,6 +656,7 @@ svg {
   flex-shrink: 0;
 }
 .popular-sports .slider .sport {
+  display: block;
   position: relative;
   border-radius: 16px;
   overflow: hidden;
@@ -805,6 +823,31 @@ svg {
     justify-content: space-around;
     gap: 0;
   }
+}
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 10;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 12px 24px;
+  border-radius: 8px;
+  background: #24242c;
+  border: 1px solid #82829b;
+  box-shadow: 0px 4px 16px 0px rgba(36, 36, 44, 0.3);
+  color: #fff;
+  font-size: 16px;
+  line-height: 24px;
+  transform: translate(-50%, 24px);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.25s ease-out, opacity 0.25s ease-out, visibility 0.25s;
+}
+.toast--visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  visibility: visible;
 }
 
 /*# sourceMappingURL=home.css.map */

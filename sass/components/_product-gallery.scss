@@ -1,4 +1,8 @@
 .gallery {
+  &__side--single .image {
+    width: 100%;
+  }
+
   @media screen and (max-width: 839px) {
     &__side {
       display: flex;
@@ -33,12 +37,22 @@
     &__side {
       display: block;
       width: 100%;
+      min-height: 360px;
       position: relative;
       margin: -4px 0;
 
+      &--single .image .image__radio:checked + .img {
+        width: 100%;
+      }
+
       .image {
         &__radio {
-          display: none;
+          position: absolute;
+          opacity: 0;
+
+          &:focus-visible + .img {
+            outline: 2px solid $bg-color-accent-dark;
+          }
 
           &:checked {
             + .img {
