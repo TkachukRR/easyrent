@@ -69,7 +69,7 @@
     &__links {
       display: flex;
       gap: 16px;
-      @media screen and (max-width: $mobile) {
+      @media screen and (max-width: $mobile - 1px) {
         justify-content: space-between;
       }
 

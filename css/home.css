@@ -338,7 +338,7 @@ svg {
     padding: 16px 60px;
   }
 }
-@media screen and (max-width: 1024px) {
+@media screen and (max-width: 1023px) {
   .hero .company {
     max-width: 560px;
     margin: 0 auto;
@@ -425,7 +425,7 @@ svg {
   background: #d3d3d3 50%;
   box-shadow: 0px 18px 12px -13px rgba(21, 21, 25, 0.2196078431);
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   .hero .images__item {
     flex: 1;
     height: 180px;
@@ -461,7 +461,7 @@ svg {
   display: flex;
   gap: 24px;
 }
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 479px) {
   .search .wrapper {
     gap: 8px;
   }
@@ -570,38 +570,47 @@ svg {
   padding: 24px 0;
   max-width: 100%;
   display: flex;
-  gap: 16px;
-  overflow-x: hidden;
-}
-.frequently-typed .list::before {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: 0;
-  display: block;
-  height: 100px;
-  width: 104px;
-  background: linear-gradient(270deg, #fff 2.72%, rgba(255, 255, 255, 0) 100%);
+  gap: 12px;
+  flex-wrap: wrap;
 }
 .frequently-typed .list__item .btn {
   border-radius: 32px;
   background: #f9f7ff;
-  padding: 16px 24px;
+  padding: 8px 16px;
+}
+@media screen and (min-width: 768px) {
+  .frequently-typed .list__item .btn {
+    padding: 12px 24px;
+  }
+}
+.frequently-typed .list__item .btn {
   white-space: nowrap;
   color: #3145af;
-  font-size: 24px;
+  font-size: 20px;
   line-height: 40px;
 }
 
 .popular-sports .slider {
   display: flex;
   gap: 8px;
-  padding: 32px 0;
+  padding: 32px 20px;
+  scroll-padding: 20px;
+  scroll-snap-type: x proximity;
+}
+@media screen and (min-width: 1024px) {
+  .popular-sports .slider {
+    padding-inline: max(60px, (100% - 1320px) / 2);
+    scroll-padding-inline: max(60px, (100% - 1320px) / 2);
+  }
+}
+.popular-sports .slider {
   max-width: 100%;
   overflow-x: auto;
 }
 .popular-sports .slider .slider__item {
   flex-shrink: 0;
+  scroll-snap-align: start;
+  max-width: 85%;
 }
 .popular-sports .slider .sport {
   display: block;
@@ -634,7 +643,7 @@ svg {
   position: absolute;
   top: 0;
   left: 0;
-  background: rgba(32, 32, 37, 0.6);
+  background: linear-gradient(rgba(32, 32, 37, 0.45), rgba(32, 32, 37, 0.65));
   border-radius: 16px;
   overflow: hidden;
   z-index: 1;
@@ -670,7 +679,7 @@ svg {
     display: block;
   }
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   .information__image .img {
     height: 240px;
   }
@@ -776,6 +785,86 @@ svg {
   transform: translate(-50%, 0);
   opacity: 1;
   visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .search .btn,
+  .product-card .btn,
+  .form-submit,
+  .summary__submit,
+  .panel-btn,
+  .book-link,
+  .frequently-typed .btn {
+    transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, filter 0.15s ease-out;
+  }
+  .search .btn:hover,
+  .product-card .btn:hover,
+  .form-submit:hover,
+  .summary__submit:hover,
+  .panel-btn:hover,
+  .book-link:hover,
+  .frequently-typed .btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+  }
+  .search .btn:active,
+  .product-card .btn:active,
+  .form-submit:active,
+  .summary__submit:active,
+  .panel-btn:active,
+  .book-link:active,
+  .frequently-typed .btn:active {
+    transform: scale(0.98);
+  }
+  .product-card .image img,
+  .sport__img {
+    transition: transform 0.4s ease-out;
+  }
+  .product-card:hover .image img,
+  .sport:hover .sport__img,
+  .sport:focus-visible .sport__img {
+    transform: scale(1.05);
+  }
+  .hero .images__item {
+    animation: rise 0.5s ease-out backwards;
+  }
+  .hero .images__item:last-of-type {
+    animation-delay: 0.12s;
+  }
+  .products__item {
+    animation: rise 0.3s ease-out backwards;
+  }
+  .popup[open] {
+    animation: appear 0.2s ease-out;
+  }
+  .popup[open]::backdrop {
+    animation: appear 0.2s ease-out;
+  }
+  .title__btn[aria-pressed=true] svg {
+    animation: beat 0.3s ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .filter-params,
+  .toast {
+    transition: none !important;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes beat {
+  50% {
+    transform: scale(1.3);
+  }
 }
 
 /*# sourceMappingURL=home.css.map */

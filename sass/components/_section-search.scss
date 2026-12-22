@@ -16,7 +16,7 @@
     display: flex;
     gap: 24px;
 
-    @media screen and (max-width: $mobile) {
+    @media screen and (max-width: $mobile - 1px) {
       gap: 8px;
     }
   }

@@ -5,34 +5,23 @@
     padding: 24px 0;
     max-width: 100%;
     display: flex;
-    gap: 16px;
-    overflow-x: hidden;
-
-    &::before {
-      content: '';
-      position: absolute;
-      right: 0;
-      top: 0;
-      display: block;
-      height: 100px;
-      width: 104px;
-
-      background: linear-gradient(
-        270deg,
-        #fff 2.72%,
-        rgba(255, 255, 255, 0) 100%
-      );
-    }
+    gap: 12px;
+    flex-wrap: wrap;
 
     &__item {
       .btn {
         border-radius: 32px;
         background: $bg-color-accent-light;
-        padding: 16px 24px;
+        padding: 8px 16px;
+
+        @media screen and (min-width: $tablet) {
+          padding: 12px 24px;
+        }
+
         white-space: nowrap;
 
         color: $text-color-btn-top-search;
-        font-size: $font-size-l;
+        font-size: $font-size-m;
         line-height: $line-height-l;
       }
     }
