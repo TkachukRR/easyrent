@@ -1,10 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>EasyRent</title>
-    <meta name="description" content="EasyRent: wyniki wyszukiwania sprzętu sportowego do wypożyczenia, z filtrami i sortowaniem." />
+    <meta
+      name="description"
+      content="EasyRent: wyniki wyszukiwania sprzętu sportowego do wypożyczenia, z filtrami i sortowaniem."
+    />
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
     <link
       rel="stylesheet"
@@ -35,7 +38,9 @@
               <span class="cart__counter" hidden></span>
             </a>
           </li>
-          <li class="navigation__item"><button type="button" class="btn" data-not-in-demo>zaloguj</button></li>
+          <li class="navigation__item">
+            <button type="button" class="btn" data-not-in-demo>zaloguj</button>
+          </li>
         </ul>
       </nav>
     </header>
@@ -49,12 +54,24 @@
       </a>
 
       <div class="panel-buttons">
-        <button type="button" class="panel-btn" aria-controls="filterPanel" aria-expanded="false" aria-label="Filtry">
+        <button
+          type="button"
+          class="panel-btn"
+          aria-controls="filterPanel"
+          aria-expanded="false"
+          aria-label="Filtry"
+        >
           <svg class="icon" height="24" width="24">
             <use href="images/icons.svg#icon-filter"></use>
           </svg>
         </button>
-        <button type="button" class="panel-btn panel-btn--dark" aria-controls="searchPanel" aria-expanded="false" aria-label="Szukaj">
+        <button
+          type="button"
+          class="panel-btn panel-btn--dark"
+          aria-controls="searchPanel"
+          aria-expanded="false"
+          aria-label="Szukaj"
+        >
           <svg class="icon" height="24" width="24">
             <use href="images/icons.svg#icon-search-2"></use>
           </svg>
@@ -156,20 +173,16 @@
                   <svg class="icon" height="24" width="24">
                     <use href="images/icons.svg#icon-search"></use>
                   </svg>
-                  <input
-                    type="search"
-                    name="search"
-                    placeholder="Jakiego produktu szukasz?"
-                  />
+                  <input type="search" name="search" placeholder="Jakiego produktu szukasz?" />
                 </label>
 
                 <div class="wrapper">
                   <select class="select" name="location" aria-label="Lokalizacja">
-                <option value="">Wszystkie miasta</option>
-                <option>Warszawa</option>
-                <option>Kraków</option>
-                <option>Zakopane</option>
-              </select>
+                    <option value="">Wszystkie miasta</option>
+                    <option>Warszawa</option>
+                    <option>Kraków</option>
+                    <option>Zakopane</option>
+                  </select>
 
                   <button class="btn" type="submit">Szukaj</button>
                 </div>
@@ -201,17 +214,18 @@
               <div class="product-card">
                 <div class="product-card__main">
                   <a class="image" data-link="product" tabindex="-1" aria-hidden="true">
-                    <img
-                      alt=""
-                      width="484"
-                      height="216"
-                    />
+                    <img alt="" width="484" height="216" />
                   </a>
 
                   <div class="content-wrapper">
                     <div class="title">
                       <h2 class="title__text"><a data-link="product" data-text="name"></a></h2>
-                      <button type="button" class="title__btn btn" aria-label="Ulubione" aria-pressed="false">
+                      <button
+                        type="button"
+                        class="title__btn btn"
+                        aria-label="Ulubione"
+                        aria-pressed="false"
+                      >
                         <svg class="icon" height="24" width="24">
                           <use href="images/icons.svg#icon-heart"></use>
                         </svg>
@@ -233,9 +247,7 @@
                         </div>
                         <div class="respond">
                           <svg class="icon" height="16" width="16">
-                            <use
-                              href="images/icons.svg#icon-chat-heart"
-                            ></use>
+                            <use href="images/icons.svg#icon-chat-heart"></use>
                           </svg>
                           <span data-text="recommendations"></span>
                         </div>
@@ -292,7 +304,9 @@
           <li class="navi__item">
             <h3 class="title">Regulaminy</h3>
             <ul class="list">
-              <li><button type="button" class="link" data-not-in-demo>Polityka prywatności</button></li>
+              <li>
+                <button type="button" class="link" data-not-in-demo>Polityka prywatności</button>
+              </li>
               <li><button type="button" class="link" data-not-in-demo>Regulamin</button></li>
             </ul>
           </li>
@@ -350,7 +364,13 @@
           <div class="date-picker">
             <div class="label">
               <span id="rentStartLabel">Data rozpoczęcia</span>
-              <button type="button" class="input" aria-labelledby="rentStartLabel rentStart" aria-expanded="false" aria-controls="calendar">
+              <button
+                type="button"
+                class="input"
+                aria-labelledby="rentStartLabel rentStart"
+                aria-expanded="false"
+                aria-controls="calendar"
+              >
                 <span class="input__text" id="rentStart">Wybierz termin</span>
                 <span class="input__calendar">
                   <svg class="icon" width="16" height="16">
@@ -361,7 +381,13 @@
             </div>
             <div class="label">
               <span id="rentEndLabel">Data zakończenia</span>
-              <button type="button" class="input" aria-labelledby="rentEndLabel rentEnd" aria-expanded="false" aria-controls="calendar">
+              <button
+                type="button"
+                class="input"
+                aria-labelledby="rentEndLabel rentEnd"
+                aria-expanded="false"
+                aria-controls="calendar"
+              >
                 <span class="input__text" id="rentEnd">Wybierz termin</span>
                 <span class="input__calendar">
                   <svg class="icon" width="16" height="16">
@@ -388,7 +414,15 @@
                     <path d="M5.5 11V13H19.5V11H5.5Z" />
                   </svg>
                 </button>
-                <input class="value__input" type="number" id="productQuantity" value="1" min="1" max="9" required />
+                <input
+                  class="value__input"
+                  type="number"
+                  id="productQuantity"
+                  value="1"
+                  min="1"
+                  max="9"
+                  required
+                />
                 <button type="button" class="value__control" data-step="1" aria-label="Więcej">
                   <svg width="25" height="24" viewBox="0 0 25 24">
                     <path d="M11.5 11V5H13.5V11H19.5V13H13.5V19H11.5V13H5.5V11H11.5Z" />

@@ -6,3 +6,5 @@
 # Audit output
 .lighthouseci/
 .local/
+
+node_modules/

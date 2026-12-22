@@ -3,3 +3,8 @@
 [build]
   publish = "."
   command = ""
+
+# The packages are development tools only. Without this Netlify would install
+# them next to the pages it publishes.
+[build.environment]
+  NPM_FLAGS = "--omit=dev"

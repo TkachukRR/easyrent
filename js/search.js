@@ -47,7 +47,8 @@ function writeAddress() {
   const params = new URLSearchParams();
   const search = searchForm.elements.search.value.trim();
   if (search) params.set('search', search);
-  if (searchForm.elements.location.value) params.set('location', searchForm.elements.location.value);
+  if (searchForm.elements.location.value)
+    params.set('location', searchForm.elements.location.value);
   for (const [name, value] of new FormData(filters)) {
     if (name !== 'sort' || value !== 'rating') params.append(name, value);
   }
