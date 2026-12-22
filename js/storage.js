@@ -30,21 +30,21 @@ export function setCart(lines) {
   updateCartCounter();
 }
 
+// The same product, size and dates are one line with a bigger quantity.
+const isSameLine = (a, b) => ['id', 'size', 'from', 'to'].every((key) => a[key] === b[key]);
+
 export function addToCart(added) {
   const lines = getCart();
   for (const line of added) {
-    const same = lines.find(
-      (other) =>
-        other.id === line.id &&
-        other.size === line.size &&
-        other.from === line.from &&
-        other.to === line.to,
-    );
+    const same = lines.find((other) => isSameLine(other, line));
     if (same) same.quantity += line.quantity;
     else lines.push(line);
   }
   setCart(lines);
 }
+
+export const removeFromCart = (line) =>
+  setCart(getCart().filter((other) => !isSameLine(other, line)));
 
 export function updateCartCounter() {
   const count = getCart().reduce((sum, line) => sum + line.quantity, 0);

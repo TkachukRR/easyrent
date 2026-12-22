@@ -18,6 +18,10 @@ export default [
     languageOptions: { globals: { ...globals.browser, L: 'readonly' } },
   },
   {
+    files: ['test/**/*.js'],
+    languageOptions: { globals: globals.node },
+  },
+  {
     files: ['**/*.cjs'],
     languageOptions: { sourceType: 'commonjs', globals: globals.node },
   },

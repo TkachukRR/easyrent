@@ -1,10 +1,10 @@
 name: Quality
 
-# Static markup. One job: a gitleaks secret scan, ESLint, Prettier, a check that
-# css/ is compiled from the current sass/, then
-# Lighthouse (performance, accessibility, best practices, SEO) and pa11y
-# (WCAG 2.2 AA with axe and HTML_CodeSniffer) on all four pages served from
-# the repository root. Each audit still runs when the one before it fails.
+# Static markup, one job: a gitleaks secret scan, ESLint, Prettier, unit tests,
+# a check that css/ is compiled from the current sass/, then Lighthouse
+# (performance, accessibility, best practices, SEO) and pa11y (WCAG 2.2 AA with
+# axe and HTML_CodeSniffer) on all four pages served from the repository root.
+# A failed check does not stop the ones after it.
 
 on:
   pull_request:
@@ -58,6 +58,10 @@ jobs:
       - name: Formatting
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run format:check
+
+      - name: Unit tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm test
 
       - name: Compiled CSS is up to date
         if: ${{ !cancelled() }}
