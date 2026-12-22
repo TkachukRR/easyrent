@@ -47,6 +47,10 @@ The markup was written in 2024. In December 2026 it was audited with Lighthouse 
 
 No build tooling or package.json. Serve the folder with any static server, for example `npx serve .` or `python3 -m http.server 8080` (asset paths start with `/`, so opening `index.html` directly from disk loads no styles). To change the styles, edit `sass/` and run `scripts/build-css.sh` (needs Node.js; it runs a pinned Sass through `npx`).
 
+## Deployment
+
+Netlify publishes the repository root (`netlify.toml`) after every push to `main` and makes a preview for every pull request.
+
 ## Quality checks
 
 `.github/workflows/quality.yml` runs on every pull request and push to `main`:
