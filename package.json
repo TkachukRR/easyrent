@@ -10,6 +10,7 @@
   },
   "scripts": {
     "build:css": "scripts/build-css.sh",
+    "test": "TZ=Europe/Warsaw node --test",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

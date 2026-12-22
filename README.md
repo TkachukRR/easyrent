@@ -54,7 +54,7 @@ The markup was written in 2024. In December 2026 it was audited with Lighthouse 
 
 The pages need no build. Serve the folder with any static server, for example `npx serve .` or `python3 -m http.server 8080` (asset paths start with `/`, so opening `index.html` directly from disk loads no styles). To change the styles, edit `sass/` and run `scripts/build-css.sh` (needs Node.js; it runs a pinned Sass through `npx`).
 
-`npm ci` installs the development tools, ESLint and Prettier: `npm run lint`, `npm run format`.
+`npm ci` installs the development tools, ESLint and Prettier: `npm run lint`, `npm run format`. `npm test` runs the unit tests with Node's own test runner.
 
 ## Deployment
 
@@ -66,6 +66,7 @@ Netlify publishes the repository root (`netlify.toml`) after every push to `main
 
 - gitleaks secret scan;
 - ESLint and Prettier;
+- unit tests of the search, the prices and dates, and the cart;
 - the compiled `css/` matches `sass/`;
 - Lighthouse CI, 3 runs per page (`.lighthouserc.json`): accessibility at least 0.95, best practices and SEO at least 0.9;
 - pa11y-ci, WCAG 2.2 AA with axe and HTML_CodeSniffer (`.pa11yci.cjs`).
@@ -76,7 +77,9 @@ Run them locally with `npx @lhci/cli@0.16.1 autorun` and, with the folder served
 
 ```
 ├── index.html, search.html, product-page.html, cart.html
-├── js/               # demo catalogue, search, calendar, product, cart
+├── js/               # one entry per page (search, product, cart) and their parts:
+│                     # catalogue search, calendar, pop-up, order form, map, storage
+├── test/             # unit tests, Node's own test runner
 ├── sass/
 │   ├── components/   # UI blocks (header, navigation, product card, popup, …)
 │   ├── pages/        # entry file per page
