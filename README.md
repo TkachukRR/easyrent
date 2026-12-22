@@ -34,7 +34,7 @@ The markup was written in 2024. In December 2026 it was audited with Lighthouse 
 | The pages were marked `lang="en"` although the text is Polish; no meta descriptions; every page requested a missing `favicon.ico`. | `lang="pl"`, a description per page, an SVG favicon. SEO 0.90–0.91 → 1.00. |
 | Headings jumped from h1 to h3 and h4; icon-only links and buttons (cart, close, edit, delete) had no name; the location select and the pop-up fieldsets had no label. | Headings in order with the same visual size (checked with pixel diffs), `aria-label`s and visually hidden legends. |
 | The rating stars in the search pop-up never showed: the mask pointed at `css/images/star.svg`, which does not exist. | The path is `../images/star.svg`. |
-| Recompiling `sass/` with the current Dart Sass does not reproduce the committed `css/` (rule order and some selectors differ). | The compiled CSS is patched together with the SCSS instead of being regenerated, so the pages look exactly as before apart from the colours ([ADR 0001](docs/adr/0001-patch-compiled-css.md)). |
+| Recompiling `sass/` with the current Dart Sass does not reproduce the committed `css/` (rule order and some selectors differ). | The differences were reviewed and turned out harmless. `scripts/build-css.sh` now compiles with a pinned Sass version, and CI fails when `css/` does not match `sass/` ([ADR 0003](docs/adr/0003-compile-css-with-a-pinned-sass.md)). |
 | No checks at all. | `quality.yml`: gitleaks, Lighthouse and pa11y on all four pages for every pull request. |
 
 ## Tech stack
@@ -45,13 +45,14 @@ The markup was written in 2024. In December 2026 it was audited with Lighthouse 
 
 ## Getting started
 
-No build tooling or package.json. Serve the folder with any static server, for example `npx serve .` or `python3 -m http.server 8080` (asset paths start with `/`, so opening `index.html` directly from disk loads no styles). To change the styles, edit `sass/` and compile it to `css/` with any Sass compiler.
+No build tooling or package.json. Serve the folder with any static server, for example `npx serve .` or `python3 -m http.server 8080` (asset paths start with `/`, so opening `index.html` directly from disk loads no styles). To change the styles, edit `sass/` and run `scripts/build-css.sh` (needs Node.js; it runs a pinned Sass through `npx`).
 
 ## Quality checks
 
 `.github/workflows/quality.yml` runs on every pull request and push to `main`:
 
 - gitleaks secret scan;
+- the compiled `css/` matches `sass/`;
 - Lighthouse CI, 3 runs per page (`.lighthouserc.json`): accessibility at least 0.95, best practices and SEO at least 0.9;
 - pa11y-ci, WCAG 2.2 AA with axe and HTML_CodeSniffer (`.pa11yci.cjs`).
 
@@ -66,13 +67,15 @@ Run them locally with `npx @lhci/cli@0.16.1 autorun` and, with the folder served
 │   ├── pages/        # entry file per page
 │   └── utils/        # variables, breakpoints, scrollbar, helpers
 ├── css/              # compiled CSS (+ .min.css and source maps)
+├── scripts/          # build-css.sh
 └── images/           # WebP images and SVG sprite
 ```
 
 ## Architecture decisions
 
-- [0001 Patch the compiled CSS instead of recompiling](docs/adr/0001-patch-compiled-css.md)
+- [0001 Patch the compiled CSS instead of recompiling](docs/adr/0001-patch-compiled-css.md) (superseded by 0003)
 - [0002 Minimal contrast fixes along the same hue](docs/adr/0002-minimal-contrast-fixes.md)
+- [0003 Compile the CSS with a pinned Sass version](docs/adr/0003-compile-css-with-a-pinned-sass.md)
 
 ## License
 
