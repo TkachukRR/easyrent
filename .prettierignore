@@ -4,3 +4,6 @@ css/
 *.md
 .local/
 .lighthouseci/
+
+# Written by the gitleaks step in CI
+results.sarif
