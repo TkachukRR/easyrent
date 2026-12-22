@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>EasyRent</title>
     <meta name="description" content="EasyRent: wyniki wyszukiwania sprzętu sportowego do wypożyczenia, z filtrami i sortowaniem." />
-    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"
@@ -20,29 +20,30 @@
       href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./css/search.min.css" />
+    <link rel="stylesheet" href="css/search.min.css" />
   </head>
   <body>
     <header class="header">
       <nav class="container">
-        <a href="/index.html" class="logo">EasyRent</a>
+        <a href="index.html" class="logo">EasyRent</a>
         <ul class="navigation">
           <li class="navigation__item">
-            <a href="/cart.html" aria-label="Koszyk" class="btn">
+            <a href="cart.html" aria-label="Koszyk" class="btn cart">
               <svg class="icon" height="24" width="24">
-                <use xlink:href="images/icons.svg#icon-cart"></use>
+                <use href="images/icons.svg#icon-cart"></use>
               </svg>
+              <span class="cart__counter" hidden></span>
             </a>
           </li>
-          <li class="navigation__item"><a href="#" class="btn">zaloguj</a></li>
+          <li class="navigation__item"><button type="button" class="btn" data-not-in-demo>zaloguj</button></li>
         </ul>
       </nav>
     </header>
 
-    <main class="main">
-      <a class="home-page" href="/index.html">
+    <main class="main" data-loading>
+      <a class="home-page" href="index.html">
         <svg class="icon" height="40" width="40">
-          <use xlink:href="images/icons.svg#icon-arrow-left"></use>
+          <use href="images/icons.svg#icon-arrow-left"></use>
         </svg>
         Powrót na stronę główną
       </a>
@@ -50,24 +51,24 @@
       <input type="radio" name="searching" id="searchingPanelOpen" />
       <label for="searchingPanelOpen" class="searching-btn--open">
         <svg class="icon" height="24" width="24">
-          <use xlink:href="images/icons.svg#icon-search-2"></use>
+          <use href="images/icons.svg#icon-search-2"></use>
         </svg>
       </label>
 
       <input type="radio" name="sideFilterPanel" id="sideFilterPanelOpen" />
       <label for="sideFilterPanelOpen" class="side-menu-btn--open">
         <svg class="icon" height="24" width="24">
-          <use xlink:href="images/icons.svg#icon-filter"></use>
+          <use href="images/icons.svg#icon-filter"></use>
         </svg>
       </label>
 
       <div class="wrapper">
         <aside class="filter-params">
           <div class="filter-params__header">
-            <h3 class="title">Filtry</h3>
+            <h2 class="title">Filtry</h2>
             <label for="sideFilterPanelClose" class="side-menu-btn--close">
               <svg class="icon" height="24" width="24">
-                <use xlink:href="images/icons.svg#icon-close"></use>
+                <use href="images/icons.svg#icon-close"></use>
               </svg>
             </label>
             <input
@@ -77,142 +78,80 @@
             />
           </div>
 
-          <ul class="parameters">
-            <li class="parameters__item param">
-              <h5 class="param__title">Typ roweru</h5>
+          <form class="parameters" id="filters">
+            <fieldset class="parameters__item param">
+              <legend class="param__title">Sport</legend>
               <ul class="param__list">
                 <li class="param__item">
-                  <input type="checkbox" id="bikeType-1" name="bikeType" />
-                  <label for="bikeType-1"> Górski </label>
+                  <input type="checkbox" id="sport-1" name="sport" value="Jeździectwo" />
+                  <label for="sport-1">Jeździectwo</label>
                 </li>
                 <li class="param__item">
-                  <input type="checkbox" id="bikeType-2" name="bikeType" />
-                  <label for="bikeType-2"> Szosowy </label>
+                  <input type="checkbox" id="sport-2" name="sport" value="Kolarstwo" />
+                  <label for="sport-2">Kolarstwo</label>
                 </li>
                 <li class="param__item">
-                  <input type="checkbox" id="bikeType-3" name="bikeType" />
-                  <label for="bikeType-3"> Miejski </label>
+                  <input type="checkbox" id="sport-3" name="sport" value="Siłownia" />
+                  <label for="sport-3">Siłownia</label>
                 </li>
                 <li class="param__item">
-                  <input type="checkbox" id="bikeType-4" name="bikeType" />
-                  <label for="bikeType-4"> Dziecięcy </label>
+                  <input type="checkbox" id="sport-4" name="sport" value="Sporty zimowe" />
+                  <label for="sport-4">Sporty zimowe</label>
                 </li>
                 <li class="param__item">
-                  <input type="checkbox" id="bikeType-5" name="bikeType" />
-                  <label for="bikeType-5"> Elektryczny </label>
+                  <input type="checkbox" id="sport-5" name="sport" value="Tenis" />
+                  <label for="sport-5">Tenis</label>
+                </li>
+                <li class="param__item">
+                  <input type="checkbox" id="sport-6" name="sport" value="Turystyka piesza" />
+                  <label for="sport-6">Turystyka piesza</label>
                 </li>
               </ul>
-            </li>
-
-            <li class="parameters__item param">
-              <h5 class="param__title">Wypożyczalnia Warszawa</h5>
+            </fieldset>
+            <fieldset class="parameters__item param">
+              <legend class="param__title">Wypożyczalnia</legend>
               <ul class="param__list">
                 <li class="param__item">
-                  <input
-                    type="checkbox"
-                    id="bikeLocation-1"
-                    name="bikeLocation"
-                  />
-                  <label for="bikeLocation-1">
-                    Orbiqa
-                    <span>(412)</span>
-                  </label>
+                  <input type="checkbox" id="shop-1" name="shop" value="caspi" />
+                  <label for="shop-1">Caspi</label>
                 </li>
                 <li class="param__item">
-                  <input
-                    type="checkbox"
-                    id="bikeLocation-2"
-                    name="bikeLocation"
-                  />
-                  <label for="bikeLocation-2">
-                    Orbiswera
-                    <span>(156)</span>
-                  </label>
+                  <input type="checkbox" id="shop-2" name="shop" value="orbisfera" />
+                  <label for="shop-2">Orbisfera</label>
                 </li>
                 <li class="param__item">
-                  <input
-                    type="checkbox"
-                    id="bikeLocation-3"
-                    name="bikeLocation"
-                  />
-                  <label for="bikeLocation-3">
-                    Fitnes u drzwi
-                    <span>(88)</span>
-                  </label>
+                  <input type="checkbox" id="shop-3" name="shop" value="szlak" />
+                  <label for="shop-3">Szlak i Stok</label>
                 </li>
                 <li class="param__item">
-                  <input
-                    type="checkbox"
-                    id="bikeLocation-4"
-                    name="bikeLocation"
-                  />
-                  <label for="bikeLocation-4">
-                    Sportano
-                    <span>(79)</span>
-                  </label>
-                </li>
-                <li class="param__item">
-                  <input
-                    type="checkbox"
-                    id="bikeLocation-5"
-                    name="bikeLocation"
-                  />
-                  <label for="bikeLocation-5">
-                    Caspi
-                    <span>(219)</span>
-                  </label>
-                </li>
-                <li class="param__item">
-                  <input
-                    type="checkbox"
-                    id="bikeLocation-6"
-                    name="bikeLocation"
-                  />
-                  <label for="bikeLocation-6">
-                    Fitness place
-                    <span>(219)</span>
-                  </label>
-                </li>
-                <li class="param__item">
-                  <input
-                    type="checkbox"
-                    id="bikeLocation-7"
-                    name="bikeLocation"
-                  />
-                  <label for="bikeLocation-7">
-                    Fitness place
-                    <span>(219)</span>
-                  </label>
+                  <input type="checkbox" id="shop-4" name="shop" value="podkowa" />
+                  <label for="shop-4">Złota Podkowa</label>
                 </li>
               </ul>
-            </li>
-
-            <li class="parameters__item param">
-              <h5 class="param__title">Sortuj według</h5>
+            </fieldset>
+            <fieldset class="parameters__item param">
+              <legend class="param__title">Sortuj według</legend>
               <ul class="param__list">
                 <li class="param__item">
-                  <input type="radio" id="sortBy-1" name="sortBy" />
-                  <label for="sortBy-1"> Najwyżej oceniane </label>
+                  <input type="radio" id="sort-1" name="sort" value="rating" checked />
+                  <label for="sort-1">Najwyżej oceniane</label>
                 </li>
                 <li class="param__item">
-                  <input type="radio" id="sortBy-2" name="sortBy" />
-                  <label for="sortBy-2"> Ostatnio dodane </label>
+                  <input type="radio" id="sort-2" name="sort" value="distance" />
+                  <label for="sort-2">Najbliżej Ciebie</label>
                 </li>
                 <li class="param__item">
-                  <input type="radio" id="sortBy-3" name="sortBy" />
-                  <label for="sortBy-3"> Najbliżej Ciebie </label>
+                  <input type="radio" id="sort-3" name="sort" value="price-asc" />
+                  <label for="sort-3">Cena rosnąco</label>
                 </li>
                 <li class="param__item">
-                  <input type="radio" id="sortBy-4" name="sortBy" />
-                  <label for="sortBy-4"> Cena rosnąco </label>
-                </li>
-                <li class="param__item">
-                  <input type="radio" id="sortBy-5" name="sortBy" />
-                  <label for="sortBy-5"> Cena malejąco </label>
+                  <input type="radio" id="sort-4" name="sort" value="price-desc" />
+                  <label for="sort-4">Cena malejąco</label>
                 </li>
               </ul>
-            </li>
-          </ul>
+            </fieldset>
+            <button type="submit" class="parameters__submit">Pokaż wyniki</button>
+          </form>
         </aside>
 
         <div class="content">
@@ -220,34 +159,30 @@
             <input type="radio" name="searching" id="searchingPanelClose" />
             <label for="searchingPanelClose" class="searching-btn--close">
               <svg class="icon" height="24" width="24">
-                <use xlink:href="images/icons.svg#icon-close"></use>
+                <use href="images/icons.svg#icon-close"></use>
               </svg>
             </label>
 
             <div class="container">
-              <form class="form-search" action="/search.html">
+              <form class="form-search" action="search.html">
                 <label class="input">
                   <svg class="icon" height="24" width="24">
-                    <use xlink:href="images/icons.svg#icon-search"></use>
+                    <use href="images/icons.svg#icon-search"></use>
                   </svg>
                   <input
-                    type="text"
+                    type="search"
                     name="search"
                     placeholder="Jakiego produktu szukasz?"
-                    required
                   />
                 </label>
 
                 <div class="wrapper">
-                  <select class="select" name="location" required="required" aria-label="Lokalizacja">
-                    <option value="">Lokalizacja</option>
-                    <option value="1">location 1</option>
-                    <option value="2">location 2</option>
-                    <option value="3">location 3</option>
-                    <option value="4">location 4</option>
-                    <option value="5">location 5</option>
-                    <option value="6">location 6</option>
-                  </select>
+                  <select class="select" name="location" aria-label="Lokalizacja">
+                <option value="">Wszystkie miasta</option>
+                <option>Warszawa</option>
+                <option>Kraków</option>
+                <option>Zakopane</option>
+              </select>
 
                   <button class="btn" type="submit">Szukaj</button>
                 </div>
@@ -255,65 +190,72 @@
             </div>
           </section>
 
-          <section class="search-results">
-            <h3 class="title">Wyniki wyszukiwania dla:</h3>
+          <section class="search-results" aria-live="polite">
+            <h1 class="title">Wyniki wyszukiwania dla:</h1>
             <div class="results">
               <div class="results__product product">
-                <div class="product__name">Rower</div>
-                <div class="product__location">Warszawa</div>
+                <div class="product__name" id="resultsName"></div>
+                <div class="product__location" id="resultsLocation"></div>
               </div>
-              <div class="results__quantity">1134</div>
+              <div class="results__quantity" id="resultsCount"></div>
             </div>
           </section>
 
-          <ul class="products">
+          <ul class="products" id="products"></ul>
+
+          <div class="no-results" id="noResults" hidden>
+            <p class="no-results__title">Nic nie znaleźliśmy</p>
+            <p>Zmień wyszukiwane słowo, miasto albo filtry.</p>
+            <a class="no-results__link" href="search.html">Pokaż wszystkie produkty</a>
+          </div>
+
+          <template id="product-card">
             <li class="products__item">
               <div class="product-card">
                 <div class="product-card__main">
-                  <div class="image">
+                  <a class="image" data-link="product" tabindex="-1" aria-hidden="true">
                     <img
-                      src="./images/product.webp"
-                      alt="product"
+                      alt=""
                       width="484"
                       height="216"
                     />
-                  </div>
+                  </a>
 
                   <div class="content-wrapper">
                     <div class="title">
-                      <h2 class="title__text">Rower Miejski</h2>
-                      <a href="#" class="title__btn btn" aria-label="Dodaj do koszyka">
+                      <h2 class="title__text"><a data-link="product" data-text="name"></a></h2>
+                      <button type="button" class="title__btn btn" aria-label="Ulubione" aria-pressed="false">
                         <svg class="icon" height="24" width="24">
-                          <use xlink:href="images/icons.svg#icon-heart"></use>
+                          <use href="images/icons.svg#icon-heart"></use>
                         </svg>
-                      </a>
+                      </button>
                     </div>
 
                     <div class="available">
                       Najbliższa wolna rezerwacja:
-                      <span class="available__date">27 styczeń</span>
+                      <span class="available__date" data-text="available"></span>
                     </div>
 
                     <div class="info">
                       <div class="info__left">
                         <div class="location">
                           <svg class="icon" height="16" width="16">
-                            <use xlink:href="images/icons.svg#icon-pin"></use>
+                            <use href="images/icons.svg#icon-pin"></use>
                           </svg>
-                          Warszawa
+                          <span data-text="city"></span>
                         </div>
                         <div class="respond">
                           <svg class="icon" height="16" width="16">
                             <use
-                              xlink:href="images/icons.svg#icon-chat-heart"
+                              href="images/icons.svg#icon-chat-heart"
                             ></use>
                           </svg>
-                          138 poleceń
+                          <span data-text="recommendations"></span>
                         </div>
                       </div>
 
                       <div class="info__right">
-                        <div class="min-price">od 185zł</div>
+                        <div class="min-price" data-text="price"></div>
                         <div class="sub">za 1 dzień</div>
                       </div>
                     </div>
@@ -325,428 +267,25 @@
                     <div class="sides__left">
                       <div class="details">
                         <div class="details__rate">
-                          Caspi (
+                          <span data-text="shop"></span>
                           <span class="quantity">
                             <svg class="icon" height="16" width="16">
-                              <use
-                                xlink:href="images/icons.svg#icon-star"
-                              ></use>
+                              <use href="images/icons.svg#icon-star"></use>
                             </svg>
-                            4.8
+                            <span data-text="rating"></span>
                           </span>
-                          )
                         </div>
-                        <a href="#" class="details__more">Zobacz produkty</a>
+                        <a class="details__more" data-link="shop">Zobacz produkty</a>
                       </div>
                     </div>
                     <div class="sides__right">
-                      <a href="#" class="btn">Zarezerwuj</a>
+                      <button type="button" class="btn" data-reserve>Zarezerwuj</button>
                     </div>
                   </div>
                 </div>
               </div>
             </li>
-
-            <li class="products__item">
-              <div class="product-card">
-                <div class="product-card__main">
-                  <div class="image">
-                    <img
-                      src="./images/product.webp"
-                      alt="product"
-                      width="484"
-                      height="216"
-                    />
-                  </div>
-
-                  <div class="content-wrapper">
-                    <div class="title">
-                      <h2 class="title__text">Rower Miejski</h2>
-                      <a href="#" class="title__btn btn" aria-label="Dodaj do koszyka">
-                        <svg class="icon" height="24" width="24">
-                          <use xlink:href="images/icons.svg#icon-heart"></use>
-                        </svg>
-                      </a>
-                    </div>
-
-                    <div class="available">
-                      Najbliższa wolna rezerwacja:
-                      <span class="available__date">27 styczeń</span>
-                    </div>
-
-                    <div class="info">
-                      <div class="info__left">
-                        <div class="location">
-                          <svg class="icon" height="16" width="16">
-                            <use xlink:href="images/icons.svg#icon-pin"></use>
-                          </svg>
-                          Warszawa
-                        </div>
-                        <div class="respond">
-                          <svg class="icon" height="16" width="16">
-                            <use
-                              xlink:href="images/icons.svg#icon-chat-heart"
-                            ></use>
-                          </svg>
-                          138 poleceń
-                        </div>
-                      </div>
-
-                      <div class="info__right">
-                        <div class="min-price">od 185zł</div>
-                        <div class="sub">za 1 dzień</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="product-card__footer">
-                  <div class="sides">
-                    <div class="sides__left">
-                      <div class="details">
-                        <div class="details__rate">
-                          Caspi (
-                          <span class="quantity">
-                            <svg class="icon" height="16" width="16">
-                              <use
-                                xlink:href="images/icons.svg#icon-star"
-                              ></use>
-                            </svg>
-                            4.8
-                          </span>
-                          )
-                        </div>
-                        <a href="#" class="details__more">Zobacz produkty</a>
-                      </div>
-                    </div>
-                    <div class="sides__right">
-                      <a href="#" class="btn">Zarezerwuj</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </li>
-
-            <li class="products__item">
-              <div class="product-card">
-                <div class="product-card__main">
-                  <div class="image">
-                    <img
-                      src="./images/product.webp"
-                      alt="product"
-                      width="484"
-                      height="216"
-                    />
-                  </div>
-
-                  <div class="content-wrapper">
-                    <div class="title">
-                      <h2 class="title__text">Rower Miejski</h2>
-                      <a href="#" class="title__btn btn" aria-label="Dodaj do koszyka">
-                        <svg class="icon" height="24" width="24">
-                          <use xlink:href="images/icons.svg#icon-heart"></use>
-                        </svg>
-                      </a>
-                    </div>
-
-                    <div class="available">
-                      Najbliższa wolna rezerwacja:
-                      <span class="available__date">27 styczeń</span>
-                    </div>
-
-                    <div class="info">
-                      <div class="info__left">
-                        <div class="location">
-                          <svg class="icon" height="16" width="16">
-                            <use xlink:href="images/icons.svg#icon-pin"></use>
-                          </svg>
-                          Warszawa
-                        </div>
-                        <div class="respond">
-                          <svg class="icon" height="16" width="16">
-                            <use
-                              xlink:href="images/icons.svg#icon-chat-heart"
-                            ></use>
-                          </svg>
-                          138 poleceń
-                        </div>
-                      </div>
-
-                      <div class="info__right">
-                        <div class="min-price">od 185zł</div>
-                        <div class="sub">za 1 dzień</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="product-card__footer">
-                  <div class="sides">
-                    <div class="sides__left">
-                      <div class="details">
-                        <div class="details__rate">
-                          Caspi (
-                          <span class="quantity">
-                            <svg class="icon" height="16" width="16">
-                              <use
-                                xlink:href="images/icons.svg#icon-star"
-                              ></use>
-                            </svg>
-                            4.8
-                          </span>
-                          )
-                        </div>
-                        <a href="#" class="details__more">Zobacz produkty</a>
-                      </div>
-                    </div>
-                    <div class="sides__right">
-                      <a href="#" class="btn">Zarezerwuj</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </li>
-
-            <li class="products__item">
-              <div class="product-card">
-                <div class="product-card__main">
-                  <div class="image">
-                    <img
-                      src="./images/product.webp"
-                      alt="product"
-                      width="484"
-                      height="216"
-                    />
-                  </div>
-
-                  <div class="content-wrapper">
-                    <div class="title">
-                      <h2 class="title__text">Rower Miejski</h2>
-                      <a href="#" class="title__btn btn" aria-label="Dodaj do koszyka">
-                        <svg class="icon" height="24" width="24">
-                          <use xlink:href="images/icons.svg#icon-heart"></use>
-                        </svg>
-                      </a>
-                    </div>
-
-                    <div class="available">
-                      Najbliższa wolna rezerwacja:
-                      <span class="available__date">27 styczeń</span>
-                    </div>
-
-                    <div class="info">
-                      <div class="info__left">
-                        <div class="location">
-                          <svg class="icon" height="16" width="16">
-                            <use xlink:href="images/icons.svg#icon-pin"></use>
-                          </svg>
-                          Warszawa
-                        </div>
-                        <div class="respond">
-                          <svg class="icon" height="16" width="16">
-                            <use
-                              xlink:href="images/icons.svg#icon-chat-heart"
-                            ></use>
-                          </svg>
-                          138 poleceń
-                        </div>
-                      </div>
-
-                      <div class="info__right">
-                        <div class="min-price">od 185zł</div>
-                        <div class="sub">za 1 dzień</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="product-card__footer">
-                  <div class="sides">
-                    <div class="sides__left">
-                      <div class="details">
-                        <div class="details__rate">
-                          Caspi (
-                          <span class="quantity">
-                            <svg class="icon" height="16" width="16">
-                              <use
-                                xlink:href="images/icons.svg#icon-star"
-                              ></use>
-                            </svg>
-                            4.8
-                          </span>
-                          )
-                        </div>
-                        <a href="#" class="details__more">Zobacz produkty</a>
-                      </div>
-                    </div>
-                    <div class="sides__right">
-                      <a href="#" class="btn">Zarezerwuj</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </li>
-
-            <li class="products__item">
-              <div class="product-card">
-                <div class="product-card__main">
-                  <div class="image">
-                    <img
-                      src="./images/product.webp"
-                      alt="product"
-                      width="484"
-                      height="216"
-                    />
-                  </div>
-
-                  <div class="content-wrapper">
-                    <div class="title">
-                      <h2 class="title__text">Rower Miejski</h2>
-                      <a href="#" class="title__btn btn" aria-label="Dodaj do koszyka">
-                        <svg class="icon" height="24" width="24">
-                          <use xlink:href="images/icons.svg#icon-heart"></use>
-                        </svg>
-                      </a>
-                    </div>
-
-                    <div class="available">
-                      Najbliższa wolna rezerwacja:
-                      <span class="available__date">27 styczeń</span>
-                    </div>
-
-                    <div class="info">
-                      <div class="info__left">
-                        <div class="location">
-                          <svg class="icon" height="16" width="16">
-                            <use xlink:href="images/icons.svg#icon-pin"></use>
-                          </svg>
-                          Warszawa
-                        </div>
-                        <div class="respond">
-                          <svg class="icon" height="16" width="16">
-                            <use
-                              xlink:href="images/icons.svg#icon-chat-heart"
-                            ></use>
-                          </svg>
-                          138 poleceń
-                        </div>
-                      </div>
-
-                      <div class="info__right">
-                        <div class="min-price">od 185zł</div>
-                        <div class="sub">za 1 dzień</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="product-card__footer">
-                  <div class="sides">
-                    <div class="sides__left">
-                      <div class="details">
-                        <div class="details__rate">
-                          Caspi (
-                          <span class="quantity">
-                            <svg class="icon" height="16" width="16">
-                              <use
-                                xlink:href="images/icons.svg#icon-star"
-                              ></use>
-                            </svg>
-                            4.8
-                          </span>
-                          )
-                        </div>
-                        <a href="#" class="details__more">Zobacz produkty</a>
-                      </div>
-                    </div>
-                    <div class="sides__right">
-                      <a href="#" class="btn">Zarezerwuj</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </li>
-
-            <li class="products__item">
-              <div class="product-card">
-                <div class="product-card__main">
-                  <div class="image">
-                    <img
-                      src="./images/product.webp"
-                      alt="product"
-                      width="484"
-                      height="216"
-                    />
-                  </div>
-
-                  <div class="content-wrapper">
-                    <div class="title">
-                      <h2 class="title__text">Rower Miejski</h2>
-                      <a href="#" class="title__btn btn" aria-label="Dodaj do koszyka">
-                        <svg class="icon" height="24" width="24">
-                          <use xlink:href="images/icons.svg#icon-heart"></use>
-                        </svg>
-                      </a>
-                    </div>
-
-                    <div class="available">
-                      Najbliższa wolna rezerwacja:
-                      <span class="available__date">27 styczeń</span>
-                    </div>
-
-                    <div class="info">
-                      <div class="info__left">
-                        <div class="location">
-                          <svg class="icon" height="16" width="16">
-                            <use xlink:href="images/icons.svg#icon-pin"></use>
-                          </svg>
-                          Warszawa
-                        </div>
-                        <div class="respond">
-                          <svg class="icon" height="16" width="16">
-                            <use
-                              xlink:href="images/icons.svg#icon-chat-heart"
-                            ></use>
-                          </svg>
-                          138 poleceń
-                        </div>
-                      </div>
-
-                      <div class="info__right">
-                        <div class="min-price">od 185zł</div>
-                        <div class="sub">za 1 dzień</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="product-card__footer">
-                  <div class="sides">
-                    <div class="sides__left">
-                      <div class="details">
-                        <div class="details__rate">
-                          Caspi (
-                          <span class="quantity">
-                            <svg class="icon" height="16" width="16">
-                              <use
-                                xlink:href="images/icons.svg#icon-star"
-                              ></use>
-                            </svg>
-                            4.8
-                          </span>
-                          )
-                        </div>
-                        <a href="#" class="details__more">Zobacz produkty</a>
-                      </div>
-                    </div>
-                    <div class="sides__right">
-                      <a href="#" class="btn">Zarezerwuj</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </li>
-          </ul>
+          </template>
         </div>
       </div>
     </main>
@@ -757,605 +296,135 @@
           <li class="navi__item">
             <h3 class="title">Informacje</h3>
             <ul class="list">
-              <li><a class="link" href="#">Pytania</a></li>
-              <li><a class="link" href="#">Płatności</a></li>
-              <li><a class="link" href="#">Reklamacja</a></li>
+              <li><button type="button" class="link" data-not-in-demo>Pytania</button></li>
+              <li><button type="button" class="link" data-not-in-demo>Płatności</button></li>
+              <li><button type="button" class="link" data-not-in-demo>Reklamacja</button></li>
             </ul>
           </li>
 
           <li class="navi__item">
             <h3 class="title">Regulaminy</h3>
             <ul class="list">
-              <li><a class="link" href="#">Polityka prywatności</a></li>
-              <li><a class="link" href="#">Regulamin</a></li>
+              <li><button type="button" class="link" data-not-in-demo>Polityka prywatności</button></li>
+              <li><button type="button" class="link" data-not-in-demo>Regulamin</button></li>
             </ul>
           </li>
 
           <li class="navi__item">
             <h3 class="title">Kontakt</h3>
             <ul class="list">
-              <li><a class="link" href="#">O nas</a></li>
-              <li><a class="link" href="#">Kontakt</a></li>
+              <li><button type="button" class="link" data-not-in-demo>O nas</button></li>
+              <li><button type="button" class="link" data-not-in-demo>Kontakt</button></li>
             </ul>
           </li>
         </ul>
-        <a href="/index.html" class="logo">EasyRent</a>
+        <a href="index.html" class="logo">EasyRent</a>
       </nav>
     </footer>
 
-    <dialog class="popup">
+    <p class="toast" role="status"></p>
+
+    <dialog class="popup" aria-labelledby="popupTitle">
       <div class="popup__header">
-        <h2 class="title">Dodaj do koszyka</h2>
-        <button class="btn-close" aria-label="Zamknij">
+        <h2 class="title" id="popupTitle">Dodaj do koszyka</h2>
+        <button type="button" class="btn-close" id="popupClose" aria-label="Zamknij">
           <svg class="icon" height="24" width="24">
-            <use xlink:href="images/icons.svg#icon-close"></use>
+            <use href="images/icons.svg#icon-close"></use>
           </svg>
         </button>
       </div>
 
-      <div class="popup__body">
+      <form class="popup__body" id="productForm" method="dialog">
         <div class="image">
-          <img
-            class="img"
-            src="./images/product.webp"
-            alt="product"
-            width="484"
-            height="216"
-          />
+          <img class="img" id="popupImage" alt="" width="484" height="216" />
         </div>
 
-        <form class="product" id="productForm" action="/submit">
-          <fieldset class="general-info">
-            <legend class="visually-hidden">Produkt i wypożyczalnia</legend>
-            <label class="name">
+        <div class="product">
+          <div class="general-info">
+            <p class="name">
               Produkt
-              <input
-                class="name__value"
-                type="text"
-                value="Rower Miejski"
-                disabled
-                required
-              />
-            </label>
-
-            <label class="price">
+              <span class="name__value" id="popupName"></span>
+            </p>
+            <p class="price">
               Cena za 1 dzień
-              <input
-                class="price__value"
-                type="text"
-                value="185zł"
-                disabled
-                required
-              />
-            </label>
-          </fieldset>
+              <span class="price__value" id="popupPrice"></span>
+            </p>
+          </div>
 
           <div class="sub-info">
             <label class="rate">
-              Orbiswera
-              <meter title="star" value="4.8" min="0" max="5">4.8/5</meter>
-              <span class="value">4.8/5</span>
+              <span id="popupShop"></span>
+              <meter id="popupMeter" min="0" max="5"></meter>
+              <span class="value" id="popupRating"></span>
             </label>
-
-            <a class="service" href="#">Odwiedź wypożyczalnie (77)</a>
+            <a class="service" id="popupShopLink">Odwiedź wypożyczalnię</a>
           </div>
 
-          <fieldset class="date-picker">
-            <legend class="visually-hidden">Termin wypożyczenia</legend>
-            <label for="dateStart" class="label">
-              Data rozpoczęcia
-              <span class="input">
-                <span class="input__text" id="rentStart"> Wybierz termin</span>
-                <span class="input__calendar"
-                  ><svg
-                    width="17"
-                    height="16"
-                    viewBox="0 0 17 16"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M6.49992 0.666687V2.00002H10.4999V0.666687H11.8333V2.00002H14.4999C14.8681 2.00002 15.1666 2.2985 15.1666 2.66669V13.3334C15.1666 13.7016 14.8681 14 14.4999 14H2.49992C2.13173 14 1.83325 13.7016 1.83325 13.3334V2.66669C1.83325 2.2985 2.13173 2.00002 2.49992 2.00002H5.16658V0.666687H6.49992ZM13.8333 7.33335H3.16659V12.6667H13.8333V7.33335ZM5.83325 8.66669V10H4.49992V8.66669H5.83325ZM9.16658 8.66669V10H7.83325V8.66669H9.16658ZM12.4999 8.66669V10H11.1666V8.66669H12.4999ZM5.16658 3.33335H3.16659V6.00002H13.8333V3.33335H11.8333V4.66669H10.4999V3.33335H6.49992V4.66669H5.16658V3.33335Z"
-                      fill="#49495B"
-                    />
+          <div class="date-picker">
+            <div class="label">
+              <span id="rentStartLabel">Data rozpoczęcia</span>
+              <button type="button" class="input" aria-labelledby="rentStartLabel rentStart" aria-expanded="false" aria-controls="calendar">
+                <span class="input__text" id="rentStart">Wybierz termin</span>
+                <span class="input__calendar">
+                  <svg class="icon" width="16" height="16">
+                    <use href="images/icons.svg#icon-calendar"></use>
                   </svg>
                 </span>
-              </span>
-            </label>
-            <input class="hidden" type="date" name="dateStart" id="dateStart" />
-
-            <label for="dateEnd" class="label">
-              Data zakończenia
-              <span class="input">
-                <span class="input__text" id="rentEnd">Wybierz termin</span>
-                <span class="input__calendar"
-                  ><svg
-                    width="17"
-                    height="16"
-                    viewBox="0 0 17 16"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M6.49992 0.666687V2.00002H10.4999V0.666687H11.8333V2.00002H14.4999C14.8681 2.00002 15.1666 2.2985 15.1666 2.66669V13.3334C15.1666 13.7016 14.8681 14 14.4999 14H2.49992C2.13173 14 1.83325 13.7016 1.83325 13.3334V2.66669C1.83325 2.2985 2.13173 2.00002 2.49992 2.00002H5.16658V0.666687H6.49992ZM13.8333 7.33335H3.16659V12.6667H13.8333V7.33335ZM5.83325 8.66669V10H4.49992V8.66669H5.83325ZM9.16658 8.66669V10H7.83325V8.66669H9.16658ZM12.4999 8.66669V10H11.1666V8.66669H12.4999ZM5.16658 3.33335H3.16659V6.00002H13.8333V3.33335H11.8333V4.66669H10.4999V3.33335H6.49992V4.66669H5.16658V3.33335Z"
-                      fill="#49495B"
-                    />
-                  </svg>
-                </span>
-              </span>
-            </label>
-            <input class="hidden" type="date" name="dateEnd" id="dateEnd" />
-
-            <div class="calendar" id="calendar">
-              <div class="calendar-wrapper">
-                <table>
-                  <thead>
-                    <tr>
-                      <th></th>
-                      <th></th>
-                      <th></th>
-                      <th></th>
-                      <th></th>
-                      <th></th>
-                      <th></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                    </tr>
-                  </tbody>
-                </table>
-
-                <ul id="monthes">
-                  <li class="def"></li>
-                  <li class="def def--1"></li>
-                  <li class="def def--2"></li>
-                  <li class="def def--3"></li>
-                  <li class="active"></li>
-                  <li class="def def--3"></li>
-                  <li class="def def--2"></li>
-                  <li class="def def--1"></li>
-                  <li class="def"></li>
-                </ul>
-              </div>
-
-              <div class="buttons">
-                <button class="reset" type="button" id="dateReset">
-                  Anuluj
-                </button>
-                <button class="accept" type="button" id="dateAccept">
-                  Wybierz
-                </button>
-              </div>
+              </button>
             </div>
-          </fieldset>
+            <div class="label">
+              <span id="rentEndLabel">Data zakończenia</span>
+              <button type="button" class="input" aria-labelledby="rentEndLabel rentEnd" aria-expanded="false" aria-controls="calendar">
+                <span class="input__text" id="rentEnd">Wybierz termin</span>
+                <span class="input__calendar">
+                  <svg class="icon" width="16" height="16">
+                    <use href="images/icons.svg#icon-calendar"></use>
+                  </svg>
+                </span>
+              </button>
+            </div>
+            <div id="calendar" hidden></div>
+            <p class="date-picker__error" id="dateError" role="alert"></p>
+          </div>
 
           <div class="calculating">
+            <div class="size">
+              <label class="size__label" for="productSize">Rozmiar</label>
+              <select class="size__value" id="productSize"></select>
+            </div>
+
             <div class="quantity">
-              <label for="productQuantity" class="quantity__label">
-                Ilość
-              </label>
+              <label for="productQuantity" class="quantity__label">Ilość</label>
               <div class="quantity__value value">
-                <button
-                  type="button"
-                  class="value__control"
-                  onclick="productQuantity.stepDown()"
-                  title="Decrease value"
-                  aria-label="Decrease value"
-                >
+                <button type="button" class="value__control" data-step="-1" aria-label="Mniej">
                   <svg width="25" height="24" viewBox="0 0 25 24">
                     <path d="M5.5 11V13H19.5V11H5.5Z" />
                   </svg>
                 </button>
-                <input
-                  class="value__input"
-                  type="number"
-                  name="quantity"
-                  id="productQuantity"
-                  value="1"
-                  min="1"
-                />
-                <button
-                  type="button"
-                  class="value__control"
-                  onclick="productQuantity.stepUp()"
-                  title="Increase value"
-                  aria-label="Increase value"
-                >
+                <input class="value__input" type="number" id="productQuantity" value="1" min="1" max="9" required />
+                <button type="button" class="value__control" data-step="1" aria-label="Więcej">
                   <svg width="25" height="24" viewBox="0 0 25 24">
-                    <path
-                      d="M11.5 11V5H13.5V11H19.5V13H13.5V19H11.5V13H5.5V11H11.5Z"
-                    />
+                    <path d="M11.5 11V5H13.5V11H19.5V13H13.5V19H11.5V13H5.5V11H11.5Z" />
                   </svg>
                 </button>
               </div>
             </div>
 
             <div class="price">
-              <label class="price__label" for="productPrice">
-                Kwota wypożyczenia
-              </label>
-              <input
-                class="price__value"
-                type="number"
-                name="price"
-                id="productPrice"
-                value="0.00"
-                step="0.01"
-                min="0"
-                disabled
-              />
+              <span class="price__label">Kwota wypożyczenia</span>
+              <output class="price__value" id="popupTotal" for="productQuantity"></output>
             </div>
           </div>
-        </form>
-      </div>
+        </div>
+      </form>
 
       <div class="popup__footer">
-        <button type="submit" class="form-submit" form="productForm">
-          Kontynuuj wypożyczanie
-        </button>
-        <a href="#" class="cart-link">Zobacz koszyk</a>
+        <button type="submit" class="form-submit" form="productForm">Dodaj do koszyka</button>
+        <a href="cart.html" class="cart-link">Zobacz koszyk</a>
       </div>
     </dialog>
 
-    <script>
-      document.querySelector("dialog").showModal();
-      document.querySelectorAll('input[type="date"]').forEach((el) =>
-        el.addEventListener("click", function (event) {
-          event.preventDefault();
-        })
-      );
-
-      //calendar
-      const DAY = 24 * 60 * 60 * 1000;
-
-      const days = ["Nie", "Pon", "Wt", "Śr", "Czw", "Pt", "Sob"];
-      const monthNamesSort = [
-        "Sty",
-        "Lut",
-        "Marz",
-        "Kwie",
-        "Maj",
-        "Czw",
-        "Lip",
-        "Sie",
-        "Wrz",
-        "Paź",
-        "Lis",
-        "Gru",
-      ];
-      const monthNamesFull = [
-        "Styczeń",
-        "Luty",
-        "Marzec",
-        "Kwiecień",
-        "Maj",
-        "Czerwiec",
-        "Lipiec",
-        "Sierpień",
-        "Wrzesień",
-        "Październik",
-        "Listopad",
-        "Grudzień",
-      ];
-      const calendar = document.getElementById("calendar");
-      const calendarDaysEl = calendar.querySelector("tbody");
-      const calendarDateCells = calendarDaysEl.querySelectorAll("td");
-      const calendarDaysNameCells = calendar.querySelectorAll("th");
-      const calendarMonthesEl = calendar.querySelector("#monthes");
-      const calendarMonthes = calendarMonthesEl.querySelectorAll("li");
-      const inputRentStart = document.querySelector("#rentStart");
-      const inputRentEnd = document.querySelector("#rentEnd");
-      const dateResetBtn = document.querySelector("#dateReset");
-      const dateAcceptBtn = document.querySelector("#dateAccept");
-
-      const currentTime = Date.now();
-
-      let currentDayTime = "";
-      let activeTime = "";
-      let startTime = "";
-      let endTime = "";
-
-      setCurrentDateTime();
-      setCalendarDaysNames();
-
-      setCalendarActiveDate(currentTime);
-      setCalendarDates(activeTime);
-      setCalendarMonthes(activeTime);
-
-      function setCurrentDateTime() {
-        const date = new Date();
-        const currentYear = date.getFullYear();
-        const currentMonth = date.getMonth();
-        const currentDay = date.getDay();
-        const currentDate = new Date(currentYear, currentMonth + 1, currentDay);
-
-        currentDayTime = currentDate.getTime();
-      }
-
-      function setCalendarDaysNames() {
-        calendarDaysNameCells.forEach(
-          (el, index) => (el.textContent = days[index])
-        );
-      }
-
-      function setCalendarActiveDate(time) {
-        const date = new Date(time);
-        const activeYear = date.getFullYear();
-        const activeMonth = date.getMonth();
-        const activeFirstMonthDay = new Date(activeYear, activeMonth, 1);
-
-        activeTime = activeFirstMonthDay.getTime();
-      }
-
-      function setCalendarDates(time) {
-        calendarDateCells.forEach((cell) => {
-          cell.textContent = "";
-          cell.classList = "";
-        });
-
-        const date = new Date(time);
-
-        // active month
-        const activeMonth = date.getMonth();
-        const activeYear = date.getFullYear();
-        const activeMonthFirstDayIndex = date.getDay();
-        const activeMonthLastDay = new Date(activeYear, activeMonth + 1, 0);
-        const activeMonthLastDayTime = activeMonthLastDay.getTime();
-        const activeMonthDaysQuantity = activeMonthLastDay.getDate();
-
-        for (let i = 1; i <= activeMonthDaysQuantity; i++) {
-          calendarDateCells[activeMonthFirstDayIndex - 1 + i].textContent = i;
-          calendarDateCells[activeMonthFirstDayIndex - 1 + i].setAttribute(
-            "data-time",
-            `${time + (i - 1) * DAY}`
-          );
-        }
-
-        // prev month
-        const prevMonthLastDay = new Date(activeYear, activeMonth, 0);
-        const prevMonthLastDayTime = prevMonthLastDay.getTime();
-        const prevMonthDaysQuantity = prevMonthLastDay.getDate();
-
-        //add prev month days
-        for (let i = activeMonthFirstDayIndex - 1, j = 0; i >= 0; i--, j++) {
-          calendarDateCells[i].textContent = prevMonthDaysQuantity - j;
-          calendarDateCells[i].setAttribute(
-            "data-time",
-            `${time - DAY * (j + 1)}`
-          );
-        }
-
-        //next month
-        const nextMonthfirstDayIndex =
-          activeMonthFirstDayIndex + activeMonthDaysQuantity + 1;
-        const nextMonthfirstDayDate = new Date(activeYear, activeMonth + 1, 1);
-        const nextMonthfirstDayTime = nextMonthfirstDayDate.getTime();
-        const nextMonthDaysQuantity = 7 * 6 - nextMonthfirstDayIndex + 1;
-
-        //add next month days
-        for (let i = 1; i <= nextMonthDaysQuantity; i++) {
-          calendarDateCells[nextMonthfirstDayIndex - 1 + i - 1].textContent = i;
-
-          calendarDateCells[nextMonthfirstDayIndex - 1 + i - 1].setAttribute(
-            "data-time",
-            nextMonthfirstDayTime + (-1 + i) * DAY
-          );
-        }
-
-        //mark current day dates
-        calendarDateCells.forEach((cell) => {
-          if (+cell.getAttribute("data-time") === currentDayTime) {
-            cell.className = "current";
-          }
-
-          if (cell.getAttribute("data-time") < currentDayTime) {
-            cell.className = "past";
-            cell.setAttribute("aria-disabled", "true");
-          }
-        });
-      }
-
-      function setCalendarMonthes(time) {
-        const date = new Date(time);
-        const month = date.getMonth();
-        const year = date.getFullYear();
-
-        const activeMonth = month;
-        let monthList = [];
-
-        if (month < 4) {
-          monthNamesSort
-            .slice(-4 + month)
-            .map((m) => monthList.push([m, year - 1]));
-
-          monthNamesSort
-            .slice(0, month + 5)
-            .map((m) => monthList.push([m, year]));
-
-          // monthList = [
-          //   ...monthNamesSort.slice(-4 + month),
-          //   ...monthNamesSort.slice(0, month + 5),
-          // ];
-        }
-
-        if (month >= 4 && month < 8) {
-          monthNamesSort
-            .slice(month - 4, month + 5)
-            .map((m) => monthList.push([m, year]));
-
-          // monthList = [...monthNamesSort.slice(month - 4, month + 5)];
-        }
-
-        if (month >= 8) {
-          monthNamesSort
-            .slice(-(monthNamesSort.length - month + 4))
-            .map((m) => monthList.push([m, year]));
-
-          monthNamesSort
-            .slice(0, month + 5 - monthNamesSort.length)
-            .map((m) => monthList.push([m, +year + 1]));
-
-          // monthList = [
-          //   ...monthNamesSort.slice(-(monthNamesSort.length - month + 4)),
-          //   ...monthNamesSort.slice(0, month + 5 - monthNamesSort.length),
-          // ];
-        }
-
-        calendarMonthes.forEach((el, i) => {
-          el.textContent = monthList[i][0];
-          el.setAttribute("data-date-year", monthList[i][1]);
-        });
-      }
-
-      function handleDayClick(el) {
-        const currentElementTime = +el.target.getAttribute("data-time");
-
-        if (currentElementTime < currentDayTime) {
-          return;
-        }
-
-        if (startTime && endTime) {
-          resetCalendar();
-        }
-
-        if (startTime && !endTime) {
-          if (currentElementTime <= startTime) {
-            calendarDaysEl
-              .querySelector(".selected--start")
-              .classList.remove("selected--start");
-
-            el.target.classList.add("selected--start");
-
-            startTime = +currentElementTime;
-
-            return;
-          }
-
-          el.target.classList.add("selected--end");
-
-          endTime = +currentElementTime;
-
-          calendarDaysEl.querySelectorAll("td").forEach((cell) => {
-            if (
-              cell.getAttribute("data-time") > startTime &&
-              cell.getAttribute("data-time") < endTime
-            ) {
-              cell.classList.add("selected--average");
-            }
-          });
-
-          return;
-        }
-
-        if (!startTime && !endTime) {
-          el.target.classList.add("selected--start");
-
-          startTime = +currentElementTime;
-          const date = new Date(startTime);
-
-          inputRentStart.textContent = `${date.getDay()} ${
-            monthNamesFull[date.getMonth()]
-          }`;
-
-          return;
-        }
-      }
-
-      function handleMonthClick(el) {
-        const month = monthNamesSort.findIndex(
-          (item) => item === el.target.textContent
-        );
-        const year = el.target.getAttribute("data-date-year");
-        const date = new Date(year, month);
-        const time = date.getTime();
-
-        setCalendarActiveDate(time);
-        setCalendarDates(time);
-        setCalendarMonthes(time);
-      }
-
-      function resetCalendar() {
-        calendarDaysEl
-          .querySelector(".selected--start")
-          ?.classList.remove("selected--start");
-
-        calendarDaysEl
-          .querySelector(".selected--end")
-          ?.classList.remove("selected--end");
-
-        calendarDaysEl
-          .querySelectorAll(".selected--average")
-          .forEach((el) => el.classList.remove("selected--average"));
-
-        startTime = "";
-        endTime = "";
-      }
-
-      function handleAcceptBtnClick() {
-        const date = new Date(endTime);
-
-        inputRentEnd.textContent = `${date.getDay()} ${
-          monthNamesFull[date.getMonth()]
-        }`;
-      }
-
-      calendarMonthesEl.addEventListener("click", handleMonthClick);
-      calendarDaysEl.addEventListener("click", handleDayClick);
-      dateResetBtn.addEventListener("click", resetCalendar);
-      dateAcceptBtn.addEventListener("click", handleAcceptBtnClick);
-    </script>
+    <script type="module" src="js/common.js"></script>
+    <script type="module" src="js/search.js"></script>
   </body>
 </html>

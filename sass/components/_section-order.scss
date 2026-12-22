@@ -97,19 +97,18 @@
     }
   }
 
-  &__calendar {
-    box-shadow: 0px 6px 16px 0px #16043417;
-    background: #fbfbfb;
-    border: 1px solid #cccccc;
-    width: 356px;
-    height: 272px;
-    padding: 16px;
-    border-radius: 8px;
-    text-align: center;
-    color: #e50000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .calendar {
+    flex: 1;
+  }
+
+  &__error {
+    color: #c81e1e;
+    font-size: 16px;
+    line-height: 24px;
+
+    &:empty {
+      display: none;
+    }
   }
 
   &__totals {
@@ -164,7 +163,7 @@
         font-weight: 700;
         line-height: 24px;
         border-radius: 8px;
-        width: 140px;
+        min-width: 140px;
         text-align: right;
       }
     }
@@ -196,12 +195,7 @@
     align-items: center;
     gap: 24px;
   }
-  &__item {
-  }
-
   .quantity {
-    flex-basis: 50%;
-
     &__label {
       display: block;
       font-size: 16px;

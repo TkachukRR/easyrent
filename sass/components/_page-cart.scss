@@ -16,6 +16,25 @@
     margin-bottom: 16px;
   }
 
+  .empty {
+    padding: 48px 16px 80px;
+    text-align: center;
+
+    &__text {
+      margin-bottom: 24px;
+    }
+
+    &__link {
+      padding: 8px 24px;
+      border-radius: 8px;
+      background: $bg-color-accent-dark;
+      color: $text-color-btn;
+      font-size: $font-size-s;
+      font-weight: $font-weight-semi;
+      line-height: $line-height-m;
+    }
+  }
+
   .container {
     display: flex;
     flex-direction: column;

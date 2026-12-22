@@ -45,6 +45,10 @@
       }
 
       .link {
+        color: $text-color-footer;
+        font: inherit;
+        text-align: left;
+        text-transform: inherit;
         transition: $color-transition-primary;
 
         &:hover,

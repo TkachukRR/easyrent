@@ -41,6 +41,21 @@
       min-width: 352px;
     }
 
+    &__submit {
+      padding: 8px 24px;
+      border-radius: 8px;
+      background: $bg-color-accent-dark;
+      color: $text-color-btn;
+      font-size: $font-size-s;
+      font-weight: $font-weight-semi;
+      line-height: $line-height-m;
+
+      // The list is next to the filters and follows every change.
+      @media screen and (min-width: $tablet) {
+        display: none;
+      }
+    }
+
     .param {
       &__title {
         color: $text-color-primary;
@@ -64,7 +79,13 @@
         padding: 8px;
 
         input {
-          display: none;
+          position: absolute;
+          opacity: 0;
+
+          &:focus-visible + label {
+            outline: 2px solid $bg-color-accent-dark;
+            outline-offset: 2px;
+          }
 
           &:checked + label {
             color: $text-color-secondary;

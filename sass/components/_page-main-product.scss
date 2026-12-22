@@ -9,6 +9,26 @@
     padding-top: 40px;
   }
 
+  &__title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semi;
+    line-height: $line-height-l;
+
+    @media screen and (min-width: $tablet) {
+      font-size: $font-size-xxxl;
+      line-height: $line-height-xl;
+    }
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: $text-color-blue-400;
+    font-size: $font-size-s;
+    line-height: $line-height-m;
+  }
+
   .container {
     display: flex;
     flex-direction: column;
@@ -20,11 +40,21 @@
       align-items: flex-start;
     }
 
+    &--title {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    // Fades out the last visible card. The clicks go through.
     &--more {
+      position: relative;
+
       &::after {
         display: block;
         content: '';
-        height: 50%;
+        pointer-events: none;
+        height: 100%;
         width: 150px;
         bottom: 0;
         right: 0;
