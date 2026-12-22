@@ -1,6 +1,6 @@
 # ADR 0001: Patch the compiled CSS instead of recompiling
 
-- Status: accepted
+- Status: superseded by [ADR 0003](0003-compile-css-with-a-pinned-sass.md)
 - Date: 2026-12-10
 
 ## Context

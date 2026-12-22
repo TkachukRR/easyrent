@@ -67,6 +67,18 @@ svg {
   fill: currentColor;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .section {
   padding-top: 8px;
   background-color: #ffffff;
@@ -308,8 +320,6 @@ svg {
 .main .content .search {
   padding: 0;
   max-width: 923px;
-  gap: 8px;
-  background-color: #ffffff;
 }
 @media screen and (max-width: 768px) {
   .main .content .search {
@@ -319,14 +329,18 @@ svg {
     align-items: flex-end;
   }
 }
-.main .content .search .container {
-  padding: 32px 16px 0;
+.main .content .search {
+  gap: 8px;
+  background-color: #ffffff;
 }
 @media screen and (max-width: 768px) {
   .main .content .search .container {
     display: none;
     padding: 4px 24px;
   }
+}
+.main .content .search .container {
+  padding: 32px 16px 0;
 }
 .main .content .container {
   padding: 0;
@@ -337,8 +351,6 @@ svg {
   background: #fafafa;
   box-shadow: 2px 0px 20px 0px rgba(54, 54, 68, 0.09);
   padding: 32px 8px 32px 40px;
-  top: 0;
-  left: 0;
 }
 @media screen and (max-width: 768px) {
   .filter-params {
@@ -346,6 +358,10 @@ svg {
     transform: translateX(-100%);
     transition: transform 0.3s ease;
   }
+}
+.filter-params {
+  top: 0;
+  left: 0;
 }
 .filter-params__header {
   display: flex;
@@ -1179,17 +1195,19 @@ svg {
   border: none;
   display: flex;
   flex-wrap: wrap;
+}
+@media screen and (max-width: 768px) {
+  .popup__body .product .date-picker {
+    flex-direction: column;
+  }
+}
+.popup__body .product .date-picker {
   padding: 0;
   position: relative;
   color: var(--Blue-gray-600, #6d6d88);
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
-}
-@media screen and (max-width: 768px) {
-  .popup__body .product .date-picker {
-    flex-direction: column;
-  }
 }
 .popup__body .product .date-picker .label {
   flex-basis: calc(50% - 8px);
@@ -1236,17 +1254,19 @@ svg {
   position: absolute;
   right: calc(50% + 8px);
   top: calc(100% + 8px);
-  padding: 16px;
-  border-radius: 8px;
-  border: 1px solid var(--Outline, #ccc);
-  background: var(--Background, #fbfbfb);
-  box-shadow: 0px 6px 16px 0px rgba(22, 4, 52, 0.09);
 }
 @media screen and (max-width: 768px) {
   .popup__body .product .date-picker .calendar {
     top: 0;
     right: -30%;
   }
+}
+.popup__body .product .date-picker .calendar {
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--Outline, #ccc);
+  background: var(--Background, #fbfbfb);
+  box-shadow: 0px 6px 16px 0px rgba(22, 4, 52, 0.09);
 }
 .popup__body .product .date-picker .calendar .calendar-wrapper {
   border-top: 1px solid #b7b7b7;
@@ -1452,9 +1472,6 @@ svg {
   align-items: center;
   gap: 12px;
 }
-.popup__body .product .calculating .quantity .value {
-  /* Сховати стандартні стрілки збільшення та зменшення */
-}
 .popup__body .product .calculating .quantity .value__control {
   display: flex;
   align-items: center;
@@ -1467,6 +1484,9 @@ svg {
   background: var(--Primary-white, #fff);
   box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
   text-align: center;
+}
+.popup__body .product .calculating .quantity .value {
+  /* Сховати стандартні стрілки збільшення та зменшення */
 }
 .popup__body .product .calculating .quantity .value__input::-webkit-inner-spin-button, .popup__body .product .calculating .quantity .value__input::-webkit-outer-spin-button {
   -webkit-appearance: none;
@@ -1550,18 +1570,6 @@ svg {
     justify-content: space-around;
     gap: 0;
   }
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
 
 /*# sourceMappingURL=search.css.map */

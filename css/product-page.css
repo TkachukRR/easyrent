@@ -67,6 +67,18 @@ svg {
   fill: currentColor;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .section {
   padding-top: 8px;
   background-color: #ffffff;
@@ -727,9 +739,6 @@ svg {
   align-items: center;
   gap: 12px;
 }
-.form .quantity .value {
-  /* Сховати стандартні стрілки збільшення та зменшення */
-}
 .form .quantity .value__control {
   display: flex;
   align-items: center;
@@ -744,6 +753,9 @@ svg {
 }
 .form .quantity .value__input:hover, .form .quantity .value__input:active {
   background: #fff;
+}
+.form .quantity .value {
+  /* Сховати стандартні стрілки збільшення та зменшення */
 }
 .form .quantity .value__input::-webkit-inner-spin-button, .form .quantity .value__input::-webkit-outer-spin-button {
   -webkit-appearance: none;
@@ -1261,18 +1273,6 @@ svg {
     justify-content: space-around;
     gap: 0;
   }
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
 
 /*# sourceMappingURL=product-page.css.map */
