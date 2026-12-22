@@ -69,6 +69,17 @@ fieldset {
   min-width: 0;
 }
 
+// The scripts fill these pages. Until then the content is invisible and the
+// footer waits below the screen, so nothing jumps.
+main[data-loading] {
+  visibility: hidden;
+}
+
+main:has(~ template),
+main:has(template) {
+  min-height: 100vh;
+}
+
 [hidden] {
   display: none !important;
 }

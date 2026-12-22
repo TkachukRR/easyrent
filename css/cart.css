@@ -66,6 +66,15 @@ fieldset {
   min-width: 0;
 }
 
+main[data-loading] {
+  visibility: hidden;
+}
+
+main:has(~ template),
+main:has(template) {
+  min-height: 100vh;
+}
+
 [hidden] {
   display: none !important;
 }

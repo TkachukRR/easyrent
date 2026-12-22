@@ -27,6 +27,8 @@ export function createCard(product) {
   card.querySelectorAll('[data-link="shop"]').forEach((el) => {
     el.href = `search.html?shop=${product.shop}`;
   });
-  card.querySelector('img').src = `images/${product.images[0]}`;
+  const image = card.querySelector('img');
+  image.src = `images/${product.images[0]}`;
+  image.style.objectPosition = product.focus ?? '';
   return card;
 }

@@ -95,3 +95,4 @@ $('#reserve').addEventListener('click', () => {
 });
 
 render();
+delete document.querySelector('main').dataset.loading;

@@ -66,6 +66,7 @@ export const products = [
     recommendations: 96,
     availableIn: 3,
     images: ['bike.webp', 'nature.webp'],
+    focus: '50% 75%', // the cyclist is at the bottom of the photo
     sizes: heights,
     title: 'Lekki i szybki',
     text: 'Rower na długie trasy po asfalcie. Cienkie opony i lekka rama pomagają utrzymać tempo także na podjazdach.',

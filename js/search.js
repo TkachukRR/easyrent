@@ -114,6 +114,7 @@ filters.addEventListener('submit', (event) => {
 
 readAddress();
 render();
+delete document.querySelector('main').dataset.loading;
 
 // ----- Reservation pop-up
 

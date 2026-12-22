@@ -144,9 +144,12 @@ $('#orderForm').addEventListener('submit', (event) => {
   location.href = 'cart.html';
 });
 
-// ----- Map. Leaflet comes from a CDN; without it the address is still there.
+delete document.querySelector('main').dataset.loading;
 
-if (window.L) {
+// ----- Map. Leaflet comes from a CDN and loads after the content; when it
+// fails, the address is still there.
+
+function showMap() {
   const map = L.map('map').setView(shop.coords, 13);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution:
@@ -165,6 +168,10 @@ if (window.L) {
   const marker = L.marker(shop.coords, { alt: shop.name }).addTo(map);
   marker.getElement().setAttribute('aria-label', shop.name);
   marker.bindPopup(shop.name).openPopup();
-} else {
-  $('.shop__map').hidden = true;
 }
+
+const leaflet = document.createElement('script');
+leaflet.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+leaflet.addEventListener('load', showMap);
+leaflet.addEventListener('error', () => ($('.shop__map').hidden = true));
+document.head.append(leaflet);
