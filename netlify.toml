@@ -1,0 +1,5 @@
+# Static pages from the repository root. css/ is committed, so there is no
+# build command. Netlify deploys `main` and builds a preview for every PR.
+[build]
+  publish = "."
+  command = ""
