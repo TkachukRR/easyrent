@@ -1,9 +1,11 @@
+@use '../utils' as *;
+
 .shop {
   &__list {
     display: flex;
     flex-direction: column;
     gap: 24px;
-    border-top: 1px solid #bbbbc9;
+    border-top: 1px solid $blue-gray-300;
     padding: 16px 0;
   }
 
@@ -37,7 +39,7 @@
     font-size: 12px;
     font-weight: 400;
     line-height: 16px;
-    color: #6d6d88;
+    color: $text-color-blue-gray-600;
     margin-bottom: 12px;
   }
 
@@ -77,7 +79,7 @@
           font-size: 16px;
           font-weight: 600;
           line-height: 24px;
-          color: #363644;
+          color: $text-color-primary;
         }
 
         &__header {
@@ -115,12 +117,12 @@
           font-weight: 400;
           line-height: 20px;
           gap: 16px;
-          color: #6d6d88;
+          color: $text-color-blue-gray-600;
           margin-bottom: 8px;
 
           & .row {
             &__value {
-              color: #202028;
+              color: $text-color-blue-gray-800;
               text-align: right;
             }
 
@@ -130,7 +132,7 @@
               font-weight: 700;
               line-height: 24px;
 
-              color: #6d6d88;
+              color: $text-color-blue-gray-600;
             }
           }
         }
@@ -140,7 +142,7 @@
 
   &__total {
     padding-top: 16px;
-    border-top: 1px solid #bbbbc9;
+    border-top: 1px solid $blue-gray-300;
 
     display: flex;
     justify-content: space-between;
@@ -150,16 +152,16 @@
     font-weight: 600;
     line-height: 20px;
 
-    color: #6d6d88;
+    color: $text-color-blue-gray-600;
 
     & .total__value {
       font-size: 20px;
       font-weight: 700;
       line-height: 24px;
-      color: #202028;
+      color: $text-color-blue-gray-800;
       padding: 8px 16px 8px;
       width: 140px;
-      border: 1px solid #202028;
+      border: 1px solid $blue-gray-800;
       border-radius: 8px;
       text-align: right;
     }

@@ -1,24 +1,22 @@
-@import '../utils/variables';
-@import '../utils/breakpoints';
-@import '../utils/general';
-@import '../utils/section';
-@import '../utils/scrollbar';
+@use '../utils/general';
+@use '../utils/section';
+@use '../utils/scrollbar';
 
-@import '../components/container';
-@import '../components/logo';
-@import '../components/navigation';
-@import '../components/navi';
+@use '../components/container';
+@use '../components/logo';
+@use '../components/navigation';
+@use '../components/navi';
 
-@import '../components/page-header';
+@use '../components/page-header';
 
-@import '../components/page-main-home';
-@import '../components/section-hero';
-@import '../components/section-search';
-@import '../components/section-instruction';
-@import '../components/section-frequently-typed';
-@import '../components/section-popular-sports';
-@import '../components/section-information';
+@use '../components/page-main-home';
+@use '../components/section-hero';
+@use '../components/section-search';
+@use '../components/section-instruction';
+@use '../components/section-frequently-typed';
+@use '../components/section-popular-sports';
+@use '../components/section-information';
 
-@import '../components/page-footer';
-@import '../components/toast';
-@import '../components/motion';
+@use '../components/page-footer';
+@use '../components/toast';
+@use '../components/motion';

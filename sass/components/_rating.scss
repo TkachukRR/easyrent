@@ -1,9 +1,11 @@
+@use '../utils' as *;
+
 .rating {
   display: flex;
   align-items: center;
   gap: 10px;
 
-  color: #6d6d88;
+  color: $text-color-blue-gray-600;
   meter {
     background: none;
     margin-top: -2px;
@@ -19,11 +21,11 @@
     }
 
     &::-webkit-meter-optimum-value {
-      background: #fdc500;
+      background: $color-rating;
     }
 
     &:-moz-meter-optimum::-moz-meter-bar {
-      background: #fdc500;
+      background: $color-rating;
     }
   }
 }

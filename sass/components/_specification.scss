@@ -1,3 +1,5 @@
+@use '../utils' as *;
+
 .specification {
   border-collapse: collapse;
   width: 100%;
@@ -11,14 +13,14 @@
   }
 
   &__header {
-    color: #fafafa;
+    color: $gray-50;
     font-size: 14px;
     font-weight: 500;
     line-height: 16px;
     border-radius: 8px 8px 0 0;
 
     .tab .content {
-      background-color: #49495b;
+      background-color: $blue-gray-700;
     }
 
     .tab:first-of-type .content {
@@ -44,7 +46,7 @@
 
   .content {
     padding: 12px 16px;
-    border: 1px solid #49495b;
+    border: 1px solid $blue-gray-700;
     text-align: center;
   }
 }

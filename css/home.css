@@ -102,7 +102,7 @@ svg {
 
 .section {
   padding-top: 8px;
-  background-color: #ffffff;
+  background-color: #fff;
 }
 @media screen and (min-width: 768px) {
   .section {
@@ -303,7 +303,7 @@ svg {
   position: absolute;
   bottom: 0;
   right: 0;
-  background-color: #ffffff;
+  background-color: #fff;
   color: #24242c;
   font-family: Source Sans Pro;
   font-size: 12px;
@@ -388,7 +388,7 @@ svg {
   transform: translate(-50%, -50%);
   height: 100%;
   width: 100%;
-  background-color: #ffffff;
+  background-color: #fff;
   border-radius: 16px;
   z-index: -1;
 }

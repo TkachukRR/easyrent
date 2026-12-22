@@ -1,3 +1,5 @@
+@use '../utils' as *;
+
 .more-products,
 .other-products {
   padding-top: 32px;
@@ -19,7 +21,7 @@
       line-height: 20px;
       letter-spacing: 0.02em;
       text-decoration: underline;
-      color: #364ea3;
+      color: $text-color-blue-400;
       cursor: pointer;
       z-index: 999;
     }
@@ -32,8 +34,5 @@
     @media screen and (max-width: $tablet - 1px) {
       overflow-x: auto;
     }
-  }
-
-  &__item {
   }
 }

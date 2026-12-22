@@ -1,3 +1,5 @@
+@use '../utils' as *;
+
 .search-results {
   display: flex;
   align-items: baseline;

@@ -1,30 +1,28 @@
-@import '../utils/variables';
-@import '../utils/breakpoints';
-@import '../utils/general';
-@import '../utils/section';
-@import '../utils/scrollbar';
+@use '../utils/general';
+@use '../utils/section';
+@use '../utils/scrollbar';
 
-@import '../components/container';
-@import '../components/logo';
-@import '../components/navigation';
-@import '../components/navi';
+@use '../components/container';
+@use '../components/logo';
+@use '../components/navigation';
+@use '../components/navi';
 
-@import '../components/page-header';
+@use '../components/page-header';
 
-@import '../components/page-main-product';
-@import '../components/section-product';
-@import '../components/product-gallery';
-@import '../components/shop';
-@import '../components/specification';
-@import '../components/description';
-@import '../components/calendar';
-@import '../components/section-order';
-@import '../components/options';
-@import '../components/opinion';
-@import '../components/raiting';
-@import '../components/more-other-products';
-@import '../components/product-card';
+@use '../components/page-main-product';
+@use '../components/section-product';
+@use '../components/product-gallery';
+@use '../components/shop';
+@use '../components/specification';
+@use '../components/description';
+@use '../components/calendar';
+@use '../components/section-order';
+@use '../components/options';
+@use '../components/opinion';
+@use '../components/rating';
+@use '../components/more-other-products';
+@use '../components/product-card';
 
-@import '../components/page-footer';
-@import '../components/toast';
-@import '../components/motion';
+@use '../components/page-footer';
+@use '../components/toast';
+@use '../components/motion';

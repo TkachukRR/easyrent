@@ -1,9 +1,10 @@
+@use '../utils' as *;
+
 .main {
   padding-top: 20px;
   flex: 1;
-  background-color: #fff;
+  background-color: $white;
   overflow: hidden;
-  // position: relative;
 
   @media screen and (min-width: $tablet) {
     padding-top: 32px;
@@ -62,10 +63,10 @@
       }
       width: 100%;
       padding: 16px 24px;
-      border: 1px solid #98a7dd;
+      border: 1px solid $blue-150;
       border-radius: 4px;
-      box-shadow: 0px 4px 12px 0px #24242c14;
-      background-color: #f7f8fc;
+      box-shadow: $shadow-panel;
+      background-color: $blue-50;
       margin-bottom: 16px;
     }
   }

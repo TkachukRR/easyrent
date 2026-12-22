@@ -103,7 +103,7 @@ svg {
 
 .section {
   padding-top: 8px;
-  background-color: #ffffff;
+  background-color: #fff;
 }
 @media screen and (min-width: 768px) {
   .section {
@@ -304,7 +304,7 @@ svg {
   position: absolute;
   bottom: 0;
   right: 0;
-  background-color: #ffffff;
+  background-color: #fff;
   color: #24242c;
   font-family: Source Sans Pro;
   font-size: 12px;
@@ -844,7 +844,7 @@ svg {
   margin-bottom: 24px;
 }
 .order .totals__result .value {
-  background: #ffffff;
+  background: #fff;
   border: 1px solid #202028;
   padding: 8px 16px;
   font-size: 20px;
@@ -1057,17 +1057,6 @@ svg {
   .other-products__list {
     overflow-x: auto;
   }
-}
-.product-card__main .available__distance, .shop__remoteness {
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 24px;
-  background-color: #e6e6fc;
-  color: #49495b;
-  padding: 0 8px;
-  display: flex;
-  align-items: center;
-  border-radius: 8px;
 }
 
 .product-card {
@@ -1361,7 +1350,7 @@ svg {
   padding: 12px 24px;
   border-radius: 32px;
   border: 1px solid #1d2a58;
-  background: #ffffff;
+  background: #fff;
 }
 .product-card__footer .sides__right .btn--more {
   padding: 8px 24px;

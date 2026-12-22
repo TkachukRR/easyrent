@@ -1,3 +1,7 @@
+@use '../utils' as *;
+@use 'logo';
+@use 'navigation';
+
 .header {
   padding: 8px 0;
 

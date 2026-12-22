@@ -1,24 +1,22 @@
-@import '../utils/variables';
-@import '../utils/breakpoints';
-@import '../utils/general';
-@import '../utils/section';
-@import '../utils/scrollbar';
+@use '../utils/general';
+@use '../utils/section';
+@use '../utils/scrollbar';
 
-@import '../components/container';
-@import '../components/logo';
-@import '../components/navigation';
-@import '../components/navi';
+@use '../components/container';
+@use '../components/logo';
+@use '../components/navigation';
+@use '../components/navi';
 
-@import '../components/page-header';
+@use '../components/page-header';
 
-@import '../components/page-main-search';
-@import '../components/side-filter-params';
-@import '../components/section-search';
-@import '../components/section-search-results';
-@import '../components/product-card';
-@import '../components/calendar';
-@import '../components/popup';
+@use '../components/page-main-search';
+@use '../components/side-filter-params';
+@use '../components/section-search';
+@use '../components/section-search-results';
+@use '../components/product-card';
+@use '../components/calendar';
+@use '../components/popup';
 
-@import '../components/page-footer';
-@import '../components/toast';
-@import '../components/motion';
+@use '../components/page-footer';
+@use '../components/toast';
+@use '../components/motion';

@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-SASS="npx --yes sass@1.109.0 --quiet-deps --silence-deprecation=import"
+SASS="npx --yes sass@1.109.0 --quiet-deps"
 
 $SASS --style=expanded sass/pages:css
 for page in sass/pages/*.scss; do

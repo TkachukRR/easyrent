@@ -103,7 +103,7 @@ svg {
 
 .section {
   padding-top: 8px;
-  background-color: #ffffff;
+  background-color: #fff;
 }
 @media screen and (min-width: 768px) {
   .section {
@@ -304,7 +304,7 @@ svg {
   position: absolute;
   bottom: 0;
   right: 0;
-  background-color: #ffffff;
+  background-color: #fff;
   color: #24242c;
   font-family: Source Sans Pro;
   font-size: 12px;
@@ -322,7 +322,7 @@ svg {
 
 .main {
   flex: 1;
-  background-color: #ffffff;
+  background-color: #fff;
   position: relative;
 }
 @media screen and (min-width: 768px) {
@@ -347,7 +347,7 @@ svg {
 .main .content .search {
   padding: 0;
   max-width: 923px;
-  background-color: #ffffff;
+  background-color: #fff;
 }
 .main .content .search .container {
   padding: 32px 16px 0;
@@ -516,7 +516,7 @@ svg {
   display: flex;
   padding: 12px;
   border-radius: 16px;
-  background: #ffffff;
+  background: #fff;
   box-shadow: 0px 3px 18px 0px rgba(36, 36, 44, 0.16);
 }
 .panel-btn--dark {
@@ -997,7 +997,7 @@ svg {
   padding: 12px 24px;
   border-radius: 32px;
   border: 1px solid #1d2a58;
-  background: #ffffff;
+  background: #fff;
 }
 .product-card__footer .sides__right .btn--more {
   padding: 8px 24px;
@@ -1114,7 +1114,7 @@ svg {
   transform: translate(-50%, -50%);
   z-index: 999;
   padding: 24px 22px 0;
-  background-color: #ffffff;
+  background-color: #fff;
   border: none;
   border-radius: 8px;
   box-shadow: 0px 6px 12px 0px rgba(36, 36, 44, 0.14);
@@ -1130,11 +1130,11 @@ svg {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--Blue-gray-300, #bbbbc9);
+  border-bottom: 1px solid #bbbbc9;
   padding-bottom: 16px;
 }
 .popup__header .title {
-  color: var(--Grey-400, #363644);
+  color: #363644;
   font-family: "Source Sans Pro";
   font-size: 24px;
   font-style: normal;
@@ -1184,7 +1184,7 @@ svg {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  color: var(--Grey-500, #24242c);
+  color: #24242c;
   font-size: 20px;
   font-weight: 600;
   line-height: 32px;
@@ -1194,14 +1194,14 @@ svg {
   padding: 0;
   border: none;
   display: flex;
-  border-bottom: 1px solid var(--Blue-gray-400, #9999ad);
+  border-bottom: 1px solid #9999ad;
 }
 .popup__body .product .general-info .name,
 .popup__body .product .general-info .price {
   flex-basis: 50%;
   display: flex;
   flex-direction: column-reverse;
-  color: var(--Blue-gray-600, #6d6d88);
+  color: #6d6d88;
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
@@ -1210,7 +1210,7 @@ svg {
 .popup__body .product .general-info .price__value {
   background-color: inherit;
   border: none;
-  color: var(--Grey-500, #24242c);
+  color: #24242c;
   font-size: 20px;
   font-weight: 600;
   line-height: 32px;
@@ -1231,7 +1231,7 @@ svg {
   flex-wrap: wrap;
 }
 .popup__body .product .sub-info .rate {
-  color: var(--Blue-500, #1d2a58);
+  color: #1d2a58;
   font-size: 16px;
   font-weight: 600;
   line-height: 20px;
@@ -1258,7 +1258,7 @@ svg {
   background: #fdc500;
 }
 .popup__body .product .sub-info .rate .value {
-  color: var(--Blue-gray-600, #6d6d88);
+  color: #6d6d88;
   line-height: 32px;
 }
 @media screen and (max-width: 767px) {
@@ -1267,7 +1267,7 @@ svg {
   }
 }
 .popup__body .product .sub-info .service {
-  color: var(--Blue-400, #364ea3);
+  color: #364ea3;
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
@@ -1281,7 +1281,7 @@ svg {
   flex-wrap: wrap;
   padding: 0;
   position: relative;
-  color: var(--Blue-gray-600, #6d6d88);
+  color: #6d6d88;
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
@@ -1307,8 +1307,8 @@ svg {
 }
 .popup__body .product .date-picker .label .input {
   border-radius: 8px;
-  border: 1px solid var(--Blue-gray-400, #9999ad);
-  background: var(--Primary-white, #fff);
+  border: 1px solid #9999ad;
+  background: #fff;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1318,7 +1318,7 @@ svg {
   display: flex;
   align-items: center;
   border-radius: 4px;
-  background: var(--Blue-gray-100, #e8e8ed);
+  background: #e8e8ed;
   box-shadow: 0px 2px 2.8px 0px rgba(73, 73, 91, 0.08);
 }
 .popup__body .product .date-picker .calendar {
@@ -1369,7 +1369,7 @@ svg {
   padding: 8px 0;
   border-bottom: 1px solid #d2d2db;
   margin-bottom: 8px;
-  color: var(--Blue-gray-600, #6d6d88);
+  color: #6d6d88;
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
@@ -1387,8 +1387,8 @@ svg {
   width: 40px;
   padding: 12px 0;
   border-radius: 8px;
-  border: 1px solid var(--Blue-gray-400, #9999ad);
-  background: var(--Primary-white, #fff);
+  border: 1px solid #9999ad;
+  background: #fff;
   box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
   text-align: center;
 }
@@ -1409,7 +1409,7 @@ svg {
   margin-bottom: 8px;
   display: flex;
   justify-content: end;
-  color: var(--Blue-gray-800, #202028);
+  color: #202028;
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -1428,14 +1428,14 @@ svg {
   position: sticky;
   bottom: 0;
   padding: 8px 0;
-  background-color: #ffffff;
+  background-color: #fff;
 }
 .popup__footer .form-submit {
   border-radius: 8px;
   background: #514eff;
   padding: 8px 24px;
   width: 100%;
-  color: var(--Primary-white, #fff);
+  color: #fff;
   text-align: center;
   font-size: 16px;
   font-weight: 600;

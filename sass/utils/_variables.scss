@@ -1,10 +1,49 @@
+// Palette. Components use a role below when there is one, else a palette colour.
+$white: #fff;
+
+$gray-50: #fafafa;
+$gray-300: #ccc;
+$gray-400: #363644;
+$gray-500: #24242c;
+
+$blue-gray-100: #e8e8ed;
+$blue-gray-200: #d2d2db;
+$blue-gray-300: #bbbbc9;
+$blue-gray-400: #9999ad;
+$blue-gray-500: #82829b;
+$blue-gray-600: #6d6d88;
+$blue-gray-700: #49495b;
+$blue-gray-800: #202028;
+
+$blue-50: #f7f8fc;
+$blue-100: #e4e8f6;
+$blue-150: #98a7dd;
+$blue-200: #576fc7;
+$blue-300: #4b66c3;
+$blue-400: #364ea3;
+$blue-500: #1d2a58;
+
+$violet-500: #514eff;
+
+$color-rating: #fdc500;
+$color-error: #c81e1e;
+$color-disabled: #bab9c5;
+
+//
+
+$shadow-field: 0px 3px 8px 0px rgba(36, 36, 44, 0.03);
+$shadow-panel: 0px 4px 12px 0px #24242c14;
+$shadow-hover: 0px 4px 16px 0px rgba(36, 36, 44, 0.2);
+
+//
+
 $bg-color-primary: #f4f5fb;
-$bg-color-secondary: #24242c;
-$bg-color-tertiary: #ffffff;
-$bg-color-quaternary: #fafafa;
+$bg-color-secondary: $gray-500;
+$bg-color-tertiary: $white;
+$bg-color-quaternary: $gray-50;
 
 $bg-color-accent-light: #f9f7ff;
-$bg-color-accent-dark: #514eff;
+$bg-color-accent-dark: $violet-500;
 
 //
 
@@ -52,27 +91,27 @@ $letter-spacing-l: 0.4px;
 
 //
 
-$text-color-primary: #363644;
-$text-color-secondary: #24242c;
-$text-color-tertiary: #1d2a58;
+$text-color-primary: $gray-400;
+$text-color-secondary: $gray-500;
+$text-color-tertiary: $blue-500;
 
 $text-color-btn: #efeff0;
 $text-color-btn-header: #f3f2f2;
 $text-color-btn-top-search: #3145af;
 
-$text-color-white: #fff;
+$text-color-white: $white;
 $text-color-grey-200: #e6e6e6;
-$text-color-grey-400: #363644;
-$text-color-blue-200: #576fc7;
-$text-color-blue-300: #4b66c3;
-$text-color-blue-400: #364ea3;
-$text-color-blue-500: #1d2a58;
-$text-color-blue-gray-500: #82829b;
+$text-color-grey-400: $gray-400;
+$text-color-blue-200: $blue-200;
+$text-color-blue-300: $blue-300;
+$text-color-blue-400: $blue-400;
+$text-color-blue-500: $blue-500;
+$text-color-blue-gray-500: $blue-gray-500;
 // Lighter shade for text on the dark footer: 4.6:1 on $bg-color-secondary.
 $text-color-footer: #8b8ba2;
-$text-color-blue-gray-600: #6d6d88;
-$text-color-blue-gray-700: #49495b;
-$text-color-blue-gray-800: #202028;
+$text-color-blue-gray-600: $blue-gray-600;
+$text-color-blue-gray-700: $blue-gray-700;
+$text-color-blue-gray-800: $blue-gray-800;
 
 //
 
