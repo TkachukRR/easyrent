@@ -1,0 +1,86 @@
+// Small movements that show what is clickable and what has just appeared.
+// Only for people who did not ask their system for less motion.
+@media (prefers-reduced-motion: no-preference) {
+  .search .btn,
+  .product-card .btn,
+  .form-submit,
+  .summary__submit,
+  .panel-btn,
+  .book-link,
+  .frequently-typed .btn {
+    transition:
+      transform 0.15s ease-out,
+      box-shadow 0.15s ease-out,
+      filter 0.15s ease-out;
+
+    &:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  .product-card .image img,
+  .sport__img {
+    transition: transform 0.4s ease-out;
+  }
+
+  .product-card:hover .image img,
+  .sport:hover .sport__img,
+  .sport:focus-visible .sport__img {
+    transform: scale(1.05);
+  }
+
+  .hero .images__item {
+    animation: rise 0.5s ease-out backwards;
+
+    &:last-of-type {
+      animation-delay: 0.12s;
+    }
+  }
+
+  .products__item {
+    animation: rise 0.3s ease-out backwards;
+  }
+
+  .popup[open] {
+    animation: appear 0.2s ease-out;
+
+    &::backdrop {
+      animation: appear 0.2s ease-out;
+    }
+  }
+
+  .title__btn[aria-pressed='true'] svg {
+    animation: beat 0.3s ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-params,
+  .toast {
+    transition: none !important;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes beat {
+  50% {
+    transform: scale(1.3);
+  }
+}
